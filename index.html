@@ -76,7 +76,8 @@ small,.mut{color:var(--mut)}
 <div id="app"></div>
 <nav><div>
 <button data-n="home"><b>🏠</b>الرئيسية</button>
-<button data-n="place"><b>🎯</b>تحديد المستوى</button>
+<button data-n="place"><b>🎯</b>المستوى</button>
+<button data-n="file"><b>📎</b>ملف</button>
 <button data-n="prog"><b>📈</b>تقدمي</button>
 </div></nav>
 <script>
@@ -84,7 +85,9 @@ small,.mut{color:var(--mut)}
 /* ============ بيانات المواد والدروس ============ */
 const SUBJECTS=[
  {id:"math",name:"الرياضيات",ic:"🧮",topics:["arith","frac","pct","eq","pow"]},
- {id:"sci",name:"العلوم",ic:"🔬",topics:["states","cell","elec"]},
+ {id:"phys",name:"الفيزياء",ic:"⚡",topics:["motion","force","elec"]},
+ {id:"chem",name:"الكيمياء",ic:"⚗️",topics:["states","atom","acid","react"]},
+ {id:"bio",name:"الأحياء",ic:"🧬",topics:["cell"]},
  {id:"eng",name:"الإنجليزي",ic:"🔤",topics:["tense","art","prep"]}
 ];
 const TOPICS={
@@ -131,7 +134,28 @@ const TOPICS={
  prep:{n:"حروف الجر (Prepositions)",ic:"📍",L:[
   "on لشيء فوق سطح، in داخل شيء، at لمكان أو وقت محدد.<div class='ex'>The book is on the table. I wake up at 7.</div>",
   "للزمن: at مع الساعة، on مع الأيام والتواريخ، in مع الشهور والسنوات والفصول.<div class='ex'>at 5 o'clock, on Friday, in August, in 2026.</div>",
-  "بعض الصفات والأفعال لها حرف جر ثابت يجب حفظه: interested in, afraid of, good at, depend on, listen to.<div class='ex'>She is good at math. He is afraid of spiders.</div>"]}
+  "بعض الصفات والأفعال لها حرف جر ثابت يجب حفظه: interested in, afraid of, good at, depend on, listen to.<div class='ex'>She is good at math. He is afraid of spiders.</div>"]},
+ motion:{n:"الحركة والسرعة",ic:"🏃",L:[
+  "السرعة تقول كم مسافة نقطعها في كل ساعة أو ثانية. السرعة = المسافة ÷ الزمن.<div class='ex'>سيارة قطعت 100 كم في ساعتين → السرعة = <span class='ltr'>100 ÷ 2 = 50</span> كم/س.</div>",
+  "من القانون <span class='ltr'>v = d ÷ t</span> نحسب أي عنصر: المسافة <span class='ltr'>d = v × t</span> والزمن <span class='ltr'>t = d ÷ v</span>. انتبه للوحدات: كم مع ساعة، ومتر مع ثانية.<div class='ex'>دراجة بسرعة 15 م/ث لمدة 8 ثوانٍ → المسافة = <span class='ltr'>15 × 8 = 120</span> م.</div>",
+  "للتحويل من كم/س إلى م/ث نقسم على 3.6، والعكس نضرب في 3.6. السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي (وليست متوسط السرعتين).<div class='ex'>72 كم/س = <span class='ltr'>72 ÷ 3.6 = 20</span> م/ث.</div>"]},
+ force:{n:"القوة وقوانين نيوتن",ic:"🚀",L:[
+  "القوة شد أو دفع تغيّر حركة الجسم. كلما زادت كتلة الجسم احتجنا قوة أكبر لتحريكه. تقاس القوة بالنيوتن.<div class='ex'>دفع عربة ثقيلة أصعب من دفع عربة خفيفة.</div>",
+  "قانون نيوتن الثاني: <span class='ltr'>F = m × a</span>. القوة = الكتلة × العجلة. ومنه <span class='ltr'>a = F ÷ m</span>. والوزن = الكتلة × عجلة الجاذبية (تقريبًا 10 م/ث²).<div class='ex'>كتلة 5 كجم وعجلة 4 م/ث² → القوة = <span class='ltr'>5 × 4 = 20</span> نيوتن.</div>",
+  "القانون الأول: الجسم الساكن يبقى ساكنًا والمتحرك يبقى متحركًا ما لم تؤثر عليه قوة محصلة (القصور الذاتي). القانون الثالث: لكل فعل رد فعل مساوٍ له في المقدار ومضاد في الاتجاه. القوة المحصلة تساوي مجموع القوى في الاتجاه نفسه ناقص المضادة.<div class='ex'>قوتان 30N و10N متضادتان → المحصلة = <span class='ltr'>30 − 10 = 20N</span>.</div>"]},
+ atom:{n:"الذرة والجدول الدوري",ic:"⚛️",L:[
+  "الذرة أصغر وحدة بناء للمادة. في المركز نواة فيها بروتونات (موجبة) ونيوترونات (متعادلة)، وحول النواة إلكترونات (سالبة).<div class='ex'>ذرة الهيدروجين فيها بروتون واحد وإلكترون واحد.</div>",
+  "العدد الذري = عدد البروتونات = عدد الإلكترونات في الذرة المتعادلة. العدد الكتلي = البروتونات + النيوترونات. إذن عدد النيوترونات = العدد الكتلي − العدد الذري.<div class='ex'>كربون: عدد ذري 6 وكتلي 12 → نيوترونات = <span class='ltr'>12 − 6 = 6</span>.</div>",
+  "العناصر في الجدول الدوري مرتبة بالعدد الذري. عناصر المجموعة الواحدة لها نفس عدد إلكترونات التكافؤ فتتشابه في الخواص. الأيون ذرة فقدت أو اكتسبت إلكترونات: الفقد يعطي أيونًا موجبًا والاكتساب يعطي سالبًا.<div class='ex'>Na (11 إلكترونًا) يفقد واحدًا → Na⁺ فيه 10 إلكترونات.</div>"]},
+ acid:{n:"الأحماض والقواعد",ic:"🧪",L:[
+  "الأحماض طعمها حامض مثل الليمون، والقواعد ملمسها صابوني مثل الصابون. ورقة تباع الشمس تحمرّ مع الحمض وتزرقّ مع القاعدة.<div class='ex'>عصير الليمون حمض، ومعجون الأسنان قاعدة خفيفة.</div>",
+  "مقياس pH من 0 إلى 14: أقل من 7 حمضي، و7 متعادل (الماء النقي)، وأكبر من 7 قاعدي. كلما قل الرقم زادت قوة الحمض.<div class='ex'>pH = 2 حمض قوي، pH = 12 قاعدة قوية.</div>",
+  "تفاعل التعادل: حمض + قاعدة ← ملح + ماء. الأيونات H⁺ من الحمض تتحد مع OH⁻ من القاعدة لتكوّن الماء.<div class='ex'>HCl + NaOH → NaCl + H₂O (ملح الطعام والماء).</div>"]},
+ react:{n:"التفاعلات الكيميائية",ic:"💥",L:[
+  "التغير الفيزيائي يغيّر الشكل فقط (ذوبان السكر). التغير الكيميائي يكوّن مادة جديدة (احتراق الورق).<div class='ex'>تصاعد غاز أو تغير اللون أو الحرارة علامات على تفاعل كيميائي.</div>",
+  "في المعادلة الكيميائية المواد المتفاعلة على اليسار والناتجة على اليمين. وفق قانون حفظ الكتلة كتلة المتفاعلات = كتلة النواتج، فلا تفنى المادة ولا تُستحدث.<div class='ex'>حديد + أكسجين ← صدأ الحديد.</div>",
+  "لموازنة المعادلة نجعل عدد ذرات كل عنصر متساويًا في الطرفين باستخدام المعاملات أمام الصيغ. المعامل يضرب كل الذرات في الصيغة.<div class='ex'><span class='ltr'>2H₂ + O₂ → 2H₂O</span>: في كل طرف 4 ذرات هيدروجين وذرتا أكسجين.</div>"]},
+ custom:{n:"اختبار",ic:"📝",L:["","",""]}
 };
 /* ===== بنك الأسئلة الثابت: [مستوى, السؤال, الاختيارات, رقم الصحيحة, الشرح] ===== */
 const BANK={
@@ -195,6 +219,27 @@ prep:[
 [3,"He is interested ___ science.",["on","in","at","of"],1,"interested in."],
 [3,"She is afraid ___ spiders.",["from","at","of","in"],2,"afraid of."],
 [3,"She is very good ___ solving problems.",["in","at","on","of"],1,"good at."]]
+,atom:[
+[1,"الجسيم موجب الشحنة في الذرة:",["الإلكترون","البروتون","النيوترون","الفوتون"],1,"البروتون موجب، والإلكترون سالب، والنيوترون متعادل."],
+[1,"الجسيم سالب الشحنة:",["البروتون","النيوترون","الإلكترون","النواة"],2,"الإلكترونات سالبة وتدور حول النواة."],
+[2,"العدد الذري يساوي عدد:",["النيوترونات","البروتونات","الكتلة الكلية","المستويات"],1,"العدد الذري هو عدد البروتونات في النواة."],
+[2,"ذرة كربون عددها الذري 6 وعددها الكتلي 12، عدد النيوترونات:",["6","12","18","0"],0,"عدد النيوترونات = 12 − 6 = 6."],
+[3,"عدد الإلكترونات في أيون الصوديوم Na⁺ (العدد الذري 11):",["11","12","10","9"],2,"الأيون الموجب فقد إلكترونًا: 11 − 1 = 10."],
+[3,"العناصر في نفس المجموعة تتشابه في:",["عدد المستويات","عدد إلكترونات التكافؤ","الكتلة","الحالة دائمًا"],1,"تشابه إلكترونات التكافؤ يعطي تشابه الخواص."]],
+acid:[
+[1,"أي مما يلي حمض؟",["عصير الليمون","الصابون","الماء النقي","معجون الأسنان"],0,"الليمون يحتوي حمض الستريك."],
+[1,"ورقة تباع الشمس الزرقاء تتحول إلى الأحمر في:",["القاعدة","الحمض","الماء النقي","الصابون"],1,"الحمض يحمّر ورقة تباع الشمس."],
+[2,"قيمة pH للمحلول المتعادل:",["0","7","14","1"],1,"الماء النقي متعادل pH = 7."],
+[2,"محلول قيمة pH له 2 يكون:",["حمضيًا قويًا","قاعديًا","متعادلًا","ملحًا"],0,"أقل من 7 حمضي، وكلما قل الرقم زادت القوة."],
+[3,"ناتج تفاعل التعادل بين حمض وقاعدة:",["ملح وماء","غاز فقط","فلز","حمض آخر"],0,"حمض + قاعدة ← ملح + ماء."],
+[3,"HCl + NaOH → ؟ + H₂O. الناتج الآخر:",["NaCl","NaH","ClOH","Na₂O"],0,"يتكوّن ملح الطعام NaCl."]],
+react:[
+[1,"احتراق الورق تغير:",["كيميائي","فيزيائي","لا تغير","فقط في الشكل"],0,"تكونت مواد جديدة كالرماد والدخان."],
+[1,"ذوبان السكر في الماء تغير:",["فيزيائي","كيميائي","نووي","لا شيء"],0,"السكر لا يتحول لمادة جديدة، يمكن استعادته."],
+[2,"في التفاعل الكيميائي، الكتلة الكلية للمواد:",["تزداد","تنقص","تبقى ثابتة","تختفي"],2,"قانون حفظ الكتلة."],
+[2,"من علامات حدوث تفاعل كيميائي:",["تغير الشكل فقط","تصاعد غاز أو تغير اللون","التجمد","الذوبان"],1,"تصاعد غاز وتغير اللون يدلان على مواد جديدة."],
+[3,"عدد ذرات الأكسجين في 2H₂O:",["1","2","4","3"],1,"المعامل 2 × ذرة أكسجين واحدة = 2."],
+[3,"في 2H₂ + O₂ → 2H₂O، المواد المتفاعلة:",["H₂ و O₂","H₂O فقط","H₂O و O₂","H₂ فقط"],0,"المتفاعلات على يسار السهم."]]
 };
 /* ===== مولدات الرياضيات (أسئلة لا تنتهي) ===== */
 const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
@@ -249,6 +294,19 @@ pow(l){
  if(t===0){const a=ri(3,9),b=ri(3,9);const r=a*a+b*b;return {q:L(`${a}² + ${b}² = ؟`),ans:String(r),ds:numOpts(r,[(a+b)**2,a*a+b,r+2*a]).map(String),exp:`${a*a} + ${b*b} = ${r}`}}
  if(t===1){const m=ri(2,6),n=ri(2,6),b=pick([2,3,5]);return {q:L(`${b}<sup>${m}</sup> × ${b}<sup>${n}</sup> = ${b}<sup>؟</sup>`),ans:String(m+n),ds:numOpts(m+n,[m*n,m+n+1,Math.abs(m-n)]).map(String),exp:`عند ضرب نفس الأساس نجمع الأسس: ${m} + ${n} = ${m+n}`}}
  const m=ri(6,10),n=ri(2,5),b=pick([2,3,5]);return {q:L(`${b}<sup>${m}</sup> ÷ ${b}<sup>${n}</sup> = ${b}<sup>؟</sup>`),ans:String(m-n),ds:numOpts(m-n,[m+n,m*n,m-n+1]).map(String),exp:`عند القسمة نطرح الأسس: ${m} − ${n} = ${m-n}`}}
+,motion(l){
+ if(l===1){const v=ri(2,15)*5,t=ri(2,8),d=v*t;return {q:`سيارة قطعت ${L(d+" كم")} في ${L(t+" ساعة")}. سرعتها بالكم/س؟`,ans:String(v),ds:numOpts(v,[d+t,d-t,v+5]).map(String),exp:`السرعة = المسافة ÷ الزمن = ${d} ÷ ${t} = ${v}`}}
+ if(l===2){if(Math.random()<.5){const v=ri(3,20),t=ri(3,12),d=v*t;return {q:`جسم يتحرك بسرعة ${L(v+" م/ث")} لمدة ${L(t+" ث")}. المسافة بالمتر؟`,ans:String(d),ds:numOpts(d,[v+t,d+v,d-t]).map(String),exp:`المسافة = السرعة × الزمن = ${v} × ${t} = ${d}`}}
+  const v=ri(2,12)*5,t=ri(2,9),d=v*t;return {q:`قطار يقطع ${L(d+" كم")} بسرعة ${L(v+" كم/س")}. الزمن بالساعات؟`,ans:String(t),ds:numOpts(t,[t+1,t-1,d-v]).map(String),exp:`الزمن = المسافة ÷ السرعة = ${d} ÷ ${v} = ${t}`}}
+ if(Math.random()<.5){const m=ri(2,12)*5;const kmh=m*18/5;return {q:`حوّل ${L(kmh+" كم/س")} إلى م/ث`,ans:String(m),ds:numOpts(m,[kmh*3.6|0,m+5,m*2]).map(String),exp:`نقسم على 3.6: ${kmh} ÷ 3.6 = ${m}`}}
+ const v1=ri(2,6)*10,t1=ri(1,3),v2=ri(2,6)*10,t2=ri(1,3);const D=v1*t1+v2*t2,T=t1+t2;
+ if(D%T!==0)return GEN.motion(3);
+ return {q:`قطع جسم ${L(v1*t1+" م")} في ${L(t1+" ث")} ثم ${L(v2*t2+" م")} في ${L(t2+" ث")}. السرعة المتوسطة بالم/ث؟`,ans:String(D/T),ds:numOpts(D/T,[(v1+v2)/2|0,v1+v2,D/T+5]).map(String),exp:`السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي = ${D} ÷ ${T} = ${D/T}`}},
+force(l){
+ if(l===1){const m=ri(2,12),a=ri(2,9),F=m*a;return {q:`كتلة ${L(m+" كجم")} وعجلة ${L(a+" م/ث²")}. القوة بالنيوتن؟`,ans:String(F),ds:numOpts(F,[m+a,F+m,F-a]).map(String),exp:`F = m × a = ${m} × ${a} = ${F}`}}
+ if(l===2){const m=ri(2,10),a=ri(2,9),F=m*a;return {q:`قوة ${L(F+" N")} على جسم كتلته ${L(m+" كجم")}. العجلة بالم/ث²؟`,ans:String(a),ds:numOpts(a,[a+1,F-m,m]).map(String),exp:`a = F ÷ m = ${F} ÷ ${m} = ${a}`}}
+ if(Math.random()<.5){const m=ri(2,20)*5;return {q:`وزن جسم كتلته ${L(m+" كجم")} (g = 10 م/ث²) بالنيوتن؟`,ans:String(m*10),ds:numOpts(m*10,[m,m*9,m+10]).map(String),exp:`الوزن = m × g = ${m} × 10 = ${m*10}`}}
+ const a=ri(2,9)*10,b=ri(1,a/10-1)*10;return {q:`قوتان ${L(a+" N")} و${L(b+" N")} تؤثران في اتجاهين متضادين. القوة المحصلة؟`,ans:String(a-b),ds:numOpts(a-b,[a+b,b,a]).map(String),exp:`المحصلة = ${a} − ${b} = ${a-b}`}}
 };
 /* ============ الحالة والتخزين ============ */
 const KEY="smart_tutor_v1";
@@ -271,31 +329,69 @@ function subjOf(t){return SUBJECTS.find(s=>s.topics.includes(t))}
 function masteryPct(t){const x=S.topics[t];if(!x||!x.n)return 0;return Math.round(((x.a-1)/2)*0.6*100+x.acc*40)}
 function subjPct(s){const v=s.topics.map(masteryPct);return Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
 /* ============ الشاشات ============ */
-let nav="home";
+const BADGES=[
+ {n:"أول اختبار",ic:"🥇",ok:()=>S.hist.length>=1},
+ {n:"100 نقطة",ic:"💯",ok:()=>S.pts>=100},
+ {n:"500 نقطة",ic:"🏅",ok:()=>S.pts>=500},
+ {n:"3 أيام متتالية",ic:"🔥",ok:()=>S.streak>=3},
+ {n:"أسبوع كامل",ic:"🌟",ok:()=>S.streak>=7},
+ {n:"نتيجة كاملة",ic:"🎯",ok:()=>S.hist.some(h=>h.p===100&&h.n>=5)},
+ {n:"متقن 3 دروس",ic:"🧠",ok:()=>Object.values(S.topics).filter(x=>x.a>=2.4&&x.n>=6).length>=3},
+ {n:"امتحان تجريبي",ic:"⏱️",ok:()=>S.hist.some(h=>h.m==="mock")},
+ {n:"20 بطاقة",ic:"🃏",ok:()=>(S.cardsDone||0)>=20}
+];
+const lvlOf=()=>Math.floor((S.pts||0)/200)+1;
+let nav="home",pending=null;
 function setNav(n){nav=n;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===n))}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.n));
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{stopTimer();stopDict();go(b.dataset.n)});
+function stopTimer(){if(Q&&Q.timer){clearInterval(Q.timer);Q.timer=null}}
 function go(n,arg){window.scrollTo(0,0);
  if(!S.grade&&n!=="onboard"){return onboard()}
- if(n==="home")home();else if(n==="place")placement();else if(n==="prog")progress();else if(n==="subject")subject(arg);else if(n==="topic")topic(arg)}
+ const m={home,place:placement,prog:progress,file:fileScreen,flash:flashMenu,mock:mockMenu,teacher:teacherScreen,plan:planScreen};
+ if(n==="subject")subject(arg);else if(n==="topic")topic(arg);else if(m[n])m[n]();else home()}
 function onboard(){setNav("");
- let g=0;
+ let g=S.grade||0;
  app.innerHTML=`<div class="card hero"><h1>أهلًا بك في المدرس الذكي 👋</h1><p>أشرح لك الدروس بمستواك، وأصمم لك اختبارات تتكيف مع إجاباتك.</p></div>
  <div class="card"><b>اسمك؟</b><input type="text" id="nm" placeholder="اكتب اسمك" value="${esc(S.name)}">
  <b>مرحلتك الدراسية؟</b><div class="sel" id="gr"><button data-g="1">ابتدائي</button><button data-g="2">إعدادي</button><button data-g="3">ثانوي</button></div>
  <small class="mut">ده بس لتحديد نقطة البداية. الاختبار الأول هيظبط مستواك الحقيقي.</small>
  <button class="btn" id="go">يلا نبدأ</button></div>`;
- document.querySelectorAll("#gr button").forEach(b=>b.onclick=()=>{g=+b.dataset.g;document.querySelectorAll("#gr button").forEach(x=>x.classList.toggle("on",x===b))});
- $("#go").onclick=()=>{if(!g){alert("اختر مرحلتك الدراسية");return}S.name=$("#nm").value.trim().slice(0,20);S.grade=g;save();go("home")}}
+ const mark=()=>document.querySelectorAll("#gr button").forEach(x=>x.classList.toggle("on",+x.dataset.g===g));mark();
+ document.querySelectorAll("#gr button").forEach(b=>b.onclick=()=>{g=+b.dataset.g;mark()});
+ $("#go").onclick=()=>{if(!g){alert("اختر مرحلتك الدراسية");return}S.name=$("#nm").value.trim().slice(0,20);S.grade=g;save();route()}}
+/* ---- خطة اليوم ---- */
+function planTopics(){
+ const all=[];SUBJECTS.forEach(s=>s.topics.forEach(t=>all.push(t)));
+ const sc=t=>{const x=S.topics[t];return x&&x.n?x.a-(1-x.acc)*0.5:gradeBase(S.grade)+0.3};
+ return all.sort((a,b)=>sc(a)-sc(b)).slice(0,3)}
+function getPlan(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),t:planTopics(),done:{}};return S.plan}
+function planScreen(){setNav("home");const p=getPlan();save();
+ const dn=p.t.filter(t=>p.done[t]).length;
+ app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>📅 خطة اليوم</h2>
+ <div class="card hero"><p>اخترت لك ${p.t.length} دروس هي الأضعف عندك حاليًا. كل درس: اقرأ الشرح ثم اختبر نفسك. (${dn} من ${p.t.length} تمت)</p><div class="bar"><i style="width:${dn/p.t.length*100}%"></i></div></div>
+ ${p.t.map(t=>`<div class="card"><div class="trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">مستواك: ${lvName(ab(t))}</div></div><span>${p.done[t]?"✅":"◀"}</span></div><div class="row"><button class="btn sec" data-ex="${t}">1) الشرح</button><button class="btn" data-qz="${t}">2) الاختبار</button></div></div>`).join("")}
+ <p class="mut"><small>الخطة بتتغير كل يوم حسب نتائجك.</small></p>`;
+ $("#bk").onclick=()=>go("home");
+ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>go("topic",b.dataset.ex));
+ document.querySelectorAll("[data-qz]").forEach(b=>b.onclick=()=>startQuiz([b.dataset.qz],"topic:"+b.dataset.qz))}
 function home(){setNav("home");
- const weak=Object.keys(S.topics).filter(t=>TOPICS[t]&&S.topics[t].n).sort((a,b)=>S.topics[a].a-S.topics[b].a)[0];
- app.innerHTML=`<div class="top"><span class="logo">🎓 المدرس الذكي</span><span class="chip">🔥 ${S.streak||0} يوم</span></div>
- <div class="card hero"><h2>${S.name?"أهلًا "+esc(S.name):"أهلًا"} 👋</h2><p>اختر مادة، اقرأ الشرح بمستواك، ثم اختبر نفسك. الاختبار يرفع مستوى الأسئلة لو أجبت صح، ويخفضه لو تعثرت.</p></div>
- ${weak?`<div class="card trow" id="wk"><span class="ic">🎯</span><div class="m"><b>اقتراح لك: ${TOPICS[weak].n}</b><div class="tag">مستواك الحالي ${lvName(ab(weak))}، تدرب عليه الآن</div></div><span>◀</span></div>`:""}
+ const p=getPlan();const dn=p.t.filter(t=>p.done[t]).length;
+ app.innerHTML=`<div class="top"><span class="logo">🎓 المدرس الذكي</span><span class="chip">🔥 ${S.streak||0} يوم · ⭐ ${S.pts||0}</span></div>
+ <div class="card hero"><h2>${S.name?"أهلًا "+esc(S.name):"أهلًا"} 👋</h2><p>المستوى ${lvlOf()} · اختر مادة أو ابدأ بخطة اليوم.</p></div>
+ <div class="card trow" id="pl2"><span class="ic">📅</span><div class="m"><b>خطة اليوم</b><div class="tag">${dn} من ${p.t.length} تمت: ${p.t.map(t=>TOPICS[t].n).join("، ")}</div><div class="bar"><i style="width:${dn/p.t.length*100}%"></i></div></div><span>◀</span></div>
  <div class="grid">${SUBJECTS.map(s=>`<div class="card sub" data-s="${s.id}"><div class="ic">${s.ic}</div><b>${s.name}</b><div class="tag">${s.topics.length} دروس</div><div class="bar"><i style="width:${subjPct(s)}%"></i></div></div>`).join("")}</div>
+ <h3>أدوات الدراسة</h3>
+ <div class="grid">
+  <div class="card sub" id="t-weak"><div class="ic">🎯</div><b>نقاط الضعف</b><div class="tag">أسئلة عن أضعف دروسك وأخطائك</div></div>
+  <div class="card sub" id="t-flash"><div class="ic">🃏</div><b>مراجعة سريعة</b><div class="tag">بطاقات ذاكرة</div></div>
+  <div class="card sub" id="t-mock"><div class="ic">⏱️</div><b>امتحان تجريبي</b><div class="tag">بوقت محدد</div></div>
+  <div class="card sub" id="t-teach"><div class="ic">👩‍🏫</div><b>وضع المعلم</b><div class="tag">اعمل اختبار وابعته</div></div>
+ </div>
  <button class="btn warn" id="pl">🎯 اختبار تحديد المستوى (10 أسئلة)</button>
- <p class="mut mid"><small>التقدم محفوظ على جهازك فقط. بدون حساب وبدون إنترنت.</small></p>`;
- document.querySelectorAll(".sub").forEach(e=>e.onclick=()=>go("subject",e.dataset.s));
- $("#pl").onclick=()=>go("place");if(weak)$("#wk").onclick=()=>go("topic",weak)}
+ <p class="mut mid"><small>التقدم محفوظ على جهازك فقط. الشرح والأسئلة تعمل بدون إنترنت.</small></p>`;
+ document.querySelectorAll(".sub[data-s]").forEach(e=>e.onclick=()=>go("subject",e.dataset.s));
+ $("#pl").onclick=()=>go("place");$("#pl2").onclick=()=>go("plan");
+ $("#t-weak").onclick=weakQuiz;$("#t-flash").onclick=()=>go("flash");$("#t-mock").onclick=()=>go("mock");$("#t-teach").onclick=()=>go("teacher")}
 function subject(id){setNav("home");const s=SUBJECTS.find(x=>x.id===id);
  app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>${s.ic} ${s.name}</h2>
  ${s.topics.map(t=>`<div class="card trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">مستواك: ${lvName(ab(t))}${S.topics[t]&&S.topics[t].n?"":" (تقديري)"}</div><div class="bar"><i style="width:${masteryPct(t)}%"></i></div></div><span>◀</span></div>`).join("")}
@@ -308,7 +404,7 @@ function topic(t,lv){setNav("home");const T=TOPICS[t];lv=lv||lvNum(ab(t));
  app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>${T.ic} ${T.n}</h2>
  <div class="tabs">${[1,2,3].map(i=>`<button data-l="${i}" class="${i===lv?"on":""}">${names[i-1]}</button>`).join("")}</div>
  <div class="card lesson">${T.L[lv-1]}</div>
- <div class="row">${lv>1?`<button class="btn sec" id="simp">أبسط من كده</button>`:""}${lv<3?`<button class="btn sec" id="deep">أعمق شوية</button>`:""}</div>
+ <div class="row">${lv>1?`<button class="btn sec" id="simp">اشرحها بطريقة أبسط</button>`:""}${lv<3?`<button class="btn sec" id="deep">أعمق شوية</button>`:""}</div>
  <button class="btn" id="qz">ابدأ اختبار ${T.n}</button>
  <p class="mut"><small>مستواك المقدّر: ${lvName(ab(t))}. الشرح اتفتح على المستوى المناسب، وتقدر تغيّره.</small></p>`;
  $("#bk").onclick=()=>go("subject",subjOf(t).id);
@@ -319,6 +415,7 @@ function topic(t,lv){setNav("home");const T=TOPICS[t];lv=lv||lvNum(ab(t));
 let Q=null;
 const wrapM=h=>h.replace(/[0-9x²√(][0-9x+\-−×÷=\/()%.²√ ]*[0-9x²)%]/g,m=>`<span class="ltr">${m}</span>`);
 const wrapEn=h=>/^[A-Za-z_]/.test(h)?`<span class="ltr">${h}</span>`:h;
+const plain=h=>String(h).replace(/<[^>]+>/g,"");
 function makeQ(t,lvl,used){
  if(GEN[t]){const g=GEN[t](lvl);const opts=shuffle([g.ans,...g.ds.filter(x=>x!==g.ans)].slice(0,4));return {t,lvl,q:g.q,o:opts,c:opts.indexOf(g.ans),e:wrapM(g.exp),id:null}}
  const pool=BANK[t].map((r,i)=>({r,i})).filter(x=>!used.has(t+x.i));
@@ -327,71 +424,292 @@ function makeQ(t,lvl,used){
  const best=pool.filter(x=>Math.abs(x.r[0]-lvl)===Math.abs(pool[0].r[0]-lvl));const p=pick(best);
  const idx=shuffle([0,1,2,3]);const opts=idx.map(i=>p.r[2][i]);
  return {t,lvl:p.r[0],q:wrapEn(esc(p.r[1])),o:opts.map(x=>wrapEn(esc(x))),c:idx.indexOf(p.r[3]),e:wrapEn(wrapM(esc(p.r[4]))),id:t+p.i}}
-function startQuiz(topics,mode,len){
- const place=mode==="place";
- Q={topics,mode,len:len||(place?10:8),i:0,score:0,used:new Set(),a:{},log:[],cur:null,done:false,byT:{}};
- topics.forEach(t=>{Q.a[t]=place?gradeBase(S.grade):ab(t)});
+function addPts(n){S.pts=(S.pts||0)+n}
+function startQuiz(topics,mode,len,opt){opt=opt||{};
+ stopTimer();
+ Q={topics,mode,len:opt.list?opt.list.length:(len||(mode==="place"?10:8)),i:0,score:0,used:new Set(),a:{},log:[],cur:null,byT:{},list:opt.list||null,pre:opt.pre||[],nofb:!!opt.nofb,title:opt.title||"",teacher:opt.teacher||null,timer:null,end:0};
+ topics.forEach(t=>{Q.a[t]=mode==="place"?gradeBase(S.grade):ab(t)});
+ if(opt.mins){Q.end=Date.now()+opt.mins*60000;Q.timer=setInterval(tick,1000)}
  touchStreak();nextQ()}
+function tick(){if(!Q||!Q.end)return;const r=Q.end-Date.now();
+ if(r<=0){stopTimer();finish(true);return}
+ const el=$("#tm");if(el){const m=Math.floor(r/60000),s=Math.floor(r/1000)%60;el.textContent="⏱ "+m+":"+String(s).padStart(2,"0")}}
 function nextQ(){
  if(Q.i>=Q.len)return finish();
- const t=Q.topics[Q.i%Q.topics.length];
- const lvl=Math.max(1,Math.min(3,Math.round(Q.a[t])));
- const q=makeQ(t,lvl,Q.used);
+ let q;
+ if(Q.list)q=Q.list[Q.i];
+ else if(Q.pre.length)q=Q.pre.shift();
+ else{const t=Q.topics[Q.i%Q.topics.length];const lvl=Math.max(1,Math.min(3,Math.round(Q.a[t])));q=makeQ(t,lvl,Q.used);
+  if(q&&q.id)Q.used.add(q.id)}
  if(!q){Q.len=Q.i;return finish()}
- if(q.id)Q.used.add(q.id);Q.cur=q;Q.ans=false;renderQ()}
+ Q.cur=q;Q.ans=false;renderQ()}
 function renderQ(){setNav(Q.mode==="place"?"place":"home");const q=Q.cur;
- app.innerHTML=`<div class="top"><button class="back" id="ex">✕ خروج</button><span class="chip">${Q.i+1} / ${Q.len}</span></div>
+ app.innerHTML=`<div class="top"><button class="back" id="ex">✕ خروج</button>${Q.end?`<span class="chip" id="tm"></span>`:""}<span class="chip">${Q.i+1} / ${Q.len}</span></div>
  <div class="bar"><i style="width:${Q.i/Q.len*100}%"></i></div>
- <div class="card"><div class="tag">${TOPICS[q.t].n} · <span class="lv l${q.lvl}">${["سهل","متوسط","صعب"][q.lvl-1]}</span></div>
+ <div class="card"><div class="tag">${Q.title?esc(Q.title)+" · ":""}${TOPICS[q.t]?TOPICS[q.t].n:""}${q.lvl?` · <span class="lv l${q.lvl}">${["سهل","متوسط","صعب"][q.lvl-1]}</span>`:""}</div>
  <div class="q">${q.q}</div>
  ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}
  <div id="fb"></div></div>`;
- $("#ex").onclick=()=>{if(confirm("تخرج من الاختبار؟ النتيجة لن تُحفظ."))go("home")};
- document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i))}
+ $("#ex").onclick=()=>{if(confirm("تخرج من الاختبار؟ النتيجة لن تُحفظ.")){stopTimer();go("home")}};
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));tick()}
 function answer(i){if(Q.ans)return;Q.ans=true;const q=Q.cur,ok=i===q.c;
- document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add("ok");else if(k===i)b.classList.add("no")});
- const t=q.t;Q.a[t]=Math.max(1,Math.min(3,Q.a[t]+(ok?.4:-.5)));
- if(ok)Q.score++;
+ const t=q.t;
+ if(Q.a[t]!==undefined)Q.a[t]=Math.max(1,Math.min(3,Q.a[t]+(ok?.4:-.5)));
+ if(ok){Q.score++;addPts(10)}
  (Q.byT[t]=Q.byT[t]||{n:0,c:0}).n++;if(ok)Q.byT[t].c++;
- Q.log.push({t,ok,lvl:q.lvl});
- if(!ok){S.wrong.unshift({t,q:q.q,ans:q.o[q.c],e:q.e,d:today()});S.wrong=S.wrong.slice(0,30);save()}
- $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"✔ صح! "+pick(["أحسنت","ممتاز","شاطر","كمّل"]):"✘ غلط، الصح: "+q.o[q.c]}</b><div>${q.e}</div></div><button class="btn" id="nx">${Q.i+1>=Q.len?"شوف النتيجة":"السؤال التالي"}</button>`;
+ Q.log.push({t,ok,q});
+ if(ok){S.wrong=S.wrong.filter(w=>w.q!==q.q)}
+ else if(t!=="custom"){S.wrong=S.wrong.filter(w=>w.q!==q.q);S.wrong.unshift({t,q:q.q,o:q.o,c:q.c,e:q.e,lvl:q.lvl,d:today()});S.wrong=S.wrong.slice(0,30)}
+ save();
+ if(Q.nofb){Q.i++;nextQ();return}
+ document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add("ok");else if(k===i)b.classList.add("no")});
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"✔ صح! "+pick(["أحسنت","ممتاز","شاطر","كمّل"]):"✘ غلط، الصح: "+q.o[q.c]}</b><div>${q.e||""}</div></div><button class="btn" id="nx">${Q.i+1>=Q.len?"شوف النتيجة":"السؤال التالي"}</button>`;
  $("#nx").onclick=()=>{Q.i++;nextQ()};
  $("#nx").scrollIntoView({block:"nearest"})}
-function finish(){setNav(Q.mode==="place"?"place":"home");
+function finish(timeUp){stopTimer();setNav(Q.mode==="place"?"place":"home");
  const n=Q.log.length,sc=Q.score,pct=n?Math.round(sc/n*100):0;
- Q.topics.forEach(t=>{const r=Q.byT[t];if(!r)return;const old=S.topics[t];
+ if(!n){go("home");return}
+ Q.topics.forEach(t=>{const r=Q.byT[t];if(!r||t==="custom")return;const old=S.topics[t];
   const est=Q.a[t];const a=old&&old.n?0.5*old.a+0.5*est:est;const acc=old&&old.n?(old.acc*0.5+(r.c/r.n)*0.5):r.c/r.n;
   S.topics[t]={a:Math.max(1,Math.min(3,a)),acc,n:(old?old.n:0)+r.n}});
- S.hist.unshift({d:today(),m:Q.mode,s:sc,n,p:pct});S.hist=S.hist.slice(0,30);save();
+ if(Q.mode.startsWith("topic:")&&pct>=50){const p=getPlan();p.done[Q.mode.slice(6)]=1}
+ const bonus=pct>=90?20:pct>=65?10:0;addPts(bonus);
+ const had=BADGES.filter(b=>b.ok()).length;
+ S.hist.unshift({d:today(),m:Q.mode.split(":")[0],s:sc,n,p:pct});S.hist=S.hist.slice(0,40);
+ const nb=BADGES.filter(b=>b.ok()).length-had;save();
  const stars=pct>=90?3:pct>=65?2:pct>=40?1:0;
- const rows=Q.topics.filter(t=>Q.byT[t]).map(t=>`<div class="card trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">${Q.byT[t].c} من ${Q.byT[t].n} صح · مستواك الآن: <b>${lvName(S.topics[t].a)}</b></div></div><span>◀</span></div>`).join("");
- const weak=Q.topics.filter(t=>Q.byT[t]&&Q.byT[t].c/Q.byT[t].n<.6);
+ const tl=Q.topics.filter(t=>Q.byT[t]&&t!=="custom");
+ const rows=tl.map(t=>`<div class="card trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">${Q.byT[t].c} من ${Q.byT[t].n} صح · مستواك الآن: <b>${lvName(S.topics[t].a)}</b></div></div><span>◀</span></div>`).join("");
+ const weak=tl.filter(t=>Q.byT[t].c/Q.byT[t].n<.6);
+ const wrongs=Q.nofb||Q.list?Q.log.filter(x=>!x.ok):[];
+ const review=wrongs.length?`<h3>راجع أخطاءك</h3>`+wrongs.map(x=>`<div class="card"><div>${x.q.q}</div><div class="fb ok" style="margin-top:6px"><b>الصح:</b> ${x.q.o[x.q.c]}${x.q.e?`<div>${x.q.e}</div>`:""}</div></div>`).join(""):"";
+ let share="";
+ if(Q.teacher){const msg=`نتيجة ${S.name||"طالب"} في اختبار "${Q.title}": ${sc} من ${n} (${pct}%)`;
+  share=`<a class="btn warn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">📤 ابعت نتيجتك للمعلم على واتساب</a>`}
  app.innerHTML=`<div class="card mid"><div class="big">${stars>=2?"🏆":stars?"👏":"💪"}</div><h2>${sc} من ${n} (${pct}%)</h2><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
- <p>${pct>=90?"ممتاز! أنت جاهز لمستوى أصعب.":pct>=65?"كويس جدًا، شوية تدريب كمان.":pct>=40?"بداية جيدة، راجع الشرح وجرب تاني.":"مفيش مشكلة، ابدأ بالشرح المبسّط وبعدين اختبر نفسك."}</p></div>
- ${rows}
+ ${timeUp?`<p class="tag">انتهى الوقت</p>`:""}
+ <p>${pct>=90?"ممتاز! أنت جاهز لمستوى أصعب.":pct>=65?"كويس جدًا، شوية تدريب كمان.":pct>=40?"بداية جيدة، راجع الشرح وجرب تاني.":"مفيش مشكلة، ابدأ بالشرح المبسّط وبعدين اختبر نفسك."}</p>
+ <p class="tag">+${sc*10+bonus} نقطة${nb>0?" · 🎖️ شارة جديدة!":""}</p></div>
+ ${share}${rows}
  ${weak.length?`<div class="card"><b>محتاج مراجعة:</b> ${weak.map(t=>TOPICS[t].n).join("، ")}<div class="tag">افتح الدرس بالمستوى المبسّط ثم أعد الاختبار.</div></div>`:""}
- <div class="row"><button class="btn" id="ag">اختبار جديد</button><button class="btn sec" id="hm">الرئيسية</button></div>`;
+ ${review}
+ <div class="row"><button class="btn" id="ag">${Q.mode==="place"?"📅 ابدأ خطتي":"اختبار جديد"}</button><button class="btn sec" id="hm">الرئيسية</button></div>`;
  document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>go("topic",e.dataset.t));
- $("#ag").onclick=()=>startQuiz(Q.topics,Q.mode,Q.len);$("#hm").onclick=()=>go("home");
- Q.done=true}
+ const q0=Q;
+ $("#ag").onclick=()=>{if(q0.mode==="place"){S.plan=null;go("plan")}else if(q0.list)go("home");else startQuiz(q0.topics,q0.mode,q0.len)};
+ $("#hm").onclick=()=>go("home")}
 function placement(){setNav("place");
- app.innerHTML=`<div class="card hero"><h2>🎯 تحديد المستوى</h2><p>10 أسئلة من كل المواد. نبدأ بمستوى مرحلتك، وكل إجابة صح تصعّب السؤال التالي، وكل غلط يسهّله. في النهاية تعرف مستواك في كل درس.</p></div>
+ app.innerHTML=`<div class="card hero"><h2>🎯 تحديد المستوى</h2><p>10 أسئلة من مواد مختلفة. نبدأ بمستوى مرحلتك، وكل إجابة صح تصعّب السؤال التالي، وكل غلط يسهّله. في النهاية تحصل على مستواك في كل درس وخطة دراسة لليوم.</p></div>
  <button class="btn" id="st">ابدأ الاختبار</button>`;
  $("#st").onclick=()=>{const all=[];SUBJECTS.forEach(s=>s.topics.forEach(t=>all.push(t)));
   startQuiz(shuffle(all).slice(0,10),"place",10)}}
+/* ---- نقاط الضعف ---- */
+function weakQuiz(){
+ const tested=Object.keys(S.topics).filter(t=>TOPICS[t]&&S.topics[t].n).sort((a,b)=>S.topics[a].a-S.topics[b].a);
+ let tp=tested.slice(0,3);
+ if(tp.length<3){planTopics().forEach(t=>{if(tp.length<3&&!tp.includes(t))tp.push(t)})}
+ const pre=S.wrong.filter(w=>w.o&&TOPICS[w.t]).slice(0,5).map(w=>({t:w.t,lvl:w.lvl,q:w.q,o:w.o,c:w.c,e:w.e}));
+ startQuiz(tp,"weak",10,{pre})}
+/* ---- بطاقات المراجعة ---- */
+function buildDeck(ids){const d=[];
+ ids.forEach(t=>{
+  if(BANK[t])BANK[t].forEach((r,i)=>d.push({id:t+i,t,f:wrapEn(esc(r[1])),b:`<b>${wrapEn(esc(r[2][r[3]]))}</b><div class="tag">${wrapEn(wrapM(esc(r[4])))}</div>`}));
+  else if(GEN[t])for(let l=1;l<=3;l++)for(let k=0;k<2;k++){const g=GEN[t](l);d.push({id:t+"g"+l+k+Math.random(),t,f:g.q,b:`<b>${g.ans}</b><div class="tag">${wrapM(g.exp)}</div>`})}});
+ return d}
+function flashMenu(){setNav("home");
+ app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>🃏 مراجعة سريعة</h2>
+ <div class="card"><p class="mut">بطاقات: السؤال على وجه والإجابة على الوجه الآخر. اضغط البطاقة لتقلبها، ثم قل إذا كنت تعرفها. اللي ما تعرفه بيرجع لك.</p></div>
+ <button class="btn" id="all">كل المواد (10 بطاقات)</button>
+ ${SUBJECTS.map(s=>`<button class="btn sec" data-s="${s.id}">${s.ic} ${s.name}</button>`).join("")}`;
+ $("#bk").onclick=()=>go("home");
+ $("#all").onclick=()=>flash(SUBJECTS.flatMap(s=>s.topics));
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>flash(SUBJECTS.find(s=>s.id===b.dataset.s).topics))}
+function flash(ids){
+ let deck=buildDeck(ids);
+ deck.sort((a,b)=>(S.cards[a.id]||0)-(S.cards[b.id]||0)||Math.random()-.5);
+ let queue=shuffle(deck.slice(0,Math.min(10,deck.length)));let known=0,total=queue.length;
+ const show=()=>{if(!queue.length){S.cardsDone=(S.cardsDone||0)+known;addPts(known*2);touchStreak();save();
+   app.innerHTML=`<div class="card mid"><div class="big">🎉</div><h2>خلصت ${total} بطاقات</h2><p class="tag">+${known*2} نقطة</p></div><button class="btn" id="m">جولة جديدة</button><button class="btn sec" id="h">الرئيسية</button>`;
+   $("#m").onclick=()=>flash(ids);$("#h").onclick=()=>go("home");return}
+  const c=queue[0];let flipped=false;
+  app.innerHTML=`<div class="top"><button class="back" id="ex">✕ خروج</button><span class="chip">${total-queue.length+1} / ${total}</span></div>
+  <div class="card mid" id="cd" style="min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer"><div class="tag">${TOPICS[c.t].n}</div><div class="q" id="ct">${c.f}</div><div class="tag" id="hint">اضغط لإظهار الإجابة</div></div>
+  <div class="row" id="rb" style="display:none"><button class="btn sec" id="no">🔁 مرة تانية</button><button class="btn" id="yes">✅ عرفتها</button></div>`;
+  $("#ex").onclick=()=>go("home");
+  $("#cd").onclick=()=>{if(flipped)return;flipped=true;$("#ct").innerHTML=c.b;$("#hint").textContent="";$("#rb").style.display="flex"};
+  $("#yes").onclick=()=>{S.cards[c.id]=(S.cards[c.id]||0)+1;known++;queue.shift();show()};
+  $("#no").onclick=()=>{S.cards[c.id]=0;queue.push(queue.shift());show()}};
+ show()}
+/* ---- امتحان تجريبي ---- */
+function mockMenu(){setNav("home");let sub="all";
+ app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>⏱️ امتحان تجريبي</h2>
+ <div class="card"><p class="mut">15 سؤالًا (5 سهلة و5 متوسطة و5 صعبة) في 15 دقيقة. بدون إجابات أثناء الامتحان، والمراجعة في النهاية.</p>
+ <div class="sel" style="flex-wrap:wrap" id="ms"><button data-s="all" class="on">كل المواد</button>${SUBJECTS.map(s=>`<button data-s="${s.id}">${s.name}</button>`).join("")}</div>
+ <button class="btn" id="go">ابدأ الامتحان</button></div>`;
+ $("#bk").onclick=()=>go("home");
+ document.querySelectorAll("#ms button").forEach(b=>b.onclick=()=>{sub=b.dataset.s;document.querySelectorAll("#ms button").forEach(x=>x.classList.toggle("on",x===b))});
+ $("#go").onclick=()=>{const ids=sub==="all"?SUBJECTS.flatMap(s=>s.topics):SUBJECTS.find(s=>s.id===sub).topics;
+  const used=new Set(),list=[];const lv=[1,1,1,1,1,2,2,2,2,2,3,3,3,3,3];
+  for(let k=0;k<15;k++){const t=shuffle(ids)[0];let q=makeQ(t,lv[k],used);if(!q){const t2=ids.find(x=>GEN[x]||BANK[x].length>0);q=makeQ(GEN[t2]?t2:ids[0],lv[k],new Set())}
+   if(q){if(q.id)used.add(q.id);list.push(q)}}
+  startQuiz([...new Set(list.map(q=>q.t))],"mock",15,{list,nofb:true,mins:15,title:"امتحان تجريبي"})}}
+/* ---- وضع المعلم ---- */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+function testToList(o){
+ if(!o||typeof o.n!=="string"||!Array.isArray(o.q)||o.q.length<1||o.q.length>30)throw 0;
+ return o.q.map(r=>{if(!Array.isArray(r)||r.length<3||!Array.isArray(r[1])||r[1].length!==4)throw 0;
+  const c=+r[2];if(!(c>=0&&c<4))throw 0;
+  const f=x=>wrapEn(wrapM(esc(String(x).slice(0,300))));
+  return {t:"custom",lvl:0,q:f(r[0]),o:r[1].map(f),c,e:r[3]?f(r[3]):""}})}
+function teacherScreen(){setNav("home");let tab=1;const cq=[];
+ const draw=()=>{
+  app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>👩‍🏫 وضع المعلم</h2>
+  <div class="card"><p class="mut">اعمل اختبارًا وخذ رابطًا ترسله للطلاب (واتساب مثلًا). الطالب يفتح الرابط، يحل، ويبعت لك نتيجته. كل ده بدون حسابات أو سيرفر.</p>
+  <input type="text" id="tt" placeholder="اسم الاختبار" maxlength="40" value="${esc(S._tt||"")}">
+  <div class="tabs"><button data-k="1" class="${tab===1?"on":""}">من درس جاهز</button><button data-k="2" class="${tab===2?"on":""}">أسئلتي أنا</button></div>
+  <div id="tb"></div></div><div id="out"></div>`;
+  $("#bk").onclick=()=>go("home");
+  $("#tt").oninput=e=>{S._tt=e.target.value};
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=+b.dataset.k;draw()});
+  const tb=$("#tb");
+  if(tab===1){
+   const opts=SUBJECTS.flatMap(s=>s.topics).map(t=>`<option value="${t}">${TOPICS[t].n}</option>`).join("");
+   tb.innerHTML=`<select id="ts" style="width:100%;padding:10px;border-radius:10px;background:#0a1736;color:inherit;border:1px solid var(--bd);font:inherit;margin:6px 0">${opts}</select>
+   <select id="tn" style="width:100%;padding:10px;border-radius:10px;background:#0a1736;color:inherit;border:1px solid var(--bd);font:inherit;margin:6px 0"><option>5</option><option selected>8</option><option>10</option></select>
+   <button class="btn" id="mk">اعمل الاختبار والرابط</button>`;
+   $("#mk").onclick=()=>{const t=$("#ts").value,n=+$("#tn").value,used=new Set(),q=[];
+    for(let k=0;k<n;k++){const lv=[1,2,3][k%3];const x=makeQ(t,lv,used)||makeQ(t,pick([1,2,3]),new Set());if(x.id)used.add(x.id);q.push([plain(x.q),x.o.map(plain),x.c,plain(x.e)])}
+    emit($("#tt").value||TOPICS[t].n,q)}}
+  else{
+   tb.innerHTML=`<input type="text" id="cq" placeholder="نص السؤال"><input type="text" id="o0" placeholder="الاختيار 1 (الصحيح)"><input type="text" id="o1" placeholder="الاختيار 2"><input type="text" id="o2" placeholder="الاختيار 3"><input type="text" id="o3" placeholder="الاختيار 4">
+   <small class="mut">الاختيار الأول هو الإجابة الصحيحة، وسيتم خلط الترتيب تلقائيًا للطالب.</small>
+   <button class="btn sec" id="ad">➕ أضف السؤال</button>
+   <div class="tag">${cq.length} سؤال مضاف</div>${cq.map((x,i)=>`<div class="card" style="padding:8px">${i+1}. ${esc(x[0])}</div>`).join("")}
+   <button class="btn" id="mk">اعمل الرابط</button>`;
+   $("#ad").onclick=()=>{const q=$("#cq").value.trim(),o=[0,1,2,3].map(i=>$("#o"+i).value.trim());
+    if(!q||o.some(x=>!x)){alert("اكتب السؤال والاختيارات الأربعة");return}
+    const idx=shuffle([0,1,2,3]);cq.push([q.slice(0,300),idx.map(i=>o[i].slice(0,100)),idx.indexOf(0)]);draw()};
+   $("#mk").onclick=()=>{if(!cq.length){alert("أضف سؤالًا واحدًا على الأقل");return}if(cq.length>20){alert("حد أقصى 20 سؤال");return}emit($("#tt").value||"اختبار",cq)}}};
+ const emit=(title,q)=>{const link=location.origin+location.pathname+"#test="+b64e({n:title.slice(0,40),q});
+  const msg=`اختبار "${title}" (${q.length} أسئلة). افتح الرابط وحل:\n${link}`;
+  $("#out").innerHTML=`<div class="card"><b>✅ الاختبار جاهز (${q.length} أسئلة)</b><textarea id="lk" readonly style="width:100%;height:90px;background:#0a1736;color:inherit;border:1px solid var(--bd);border-radius:10px;padding:8px;margin:8px 0;direction:ltr">${esc(link)}</textarea>
+  <div class="row"><button class="btn sec" id="cp">نسخ الرابط</button><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">📤 واتساب</a></div>
+  <small class="mut">الطالب لازم يفتح الرابط على نفس موقع التطبيق. نتيجته بترجع لك برسالة واتساب يضغط عليها بنفسه.</small></div>`;
+  $("#cp").onclick=()=>{const l=$("#lk");l.select();try{navigator.clipboard.writeText(link)}catch(e){document.execCommand("copy")}$("#cp").textContent="تم النسخ ✔"};
+  $("#out").scrollIntoView({behavior:"smooth"})};
+ draw()}
+function route(){
+ if(!S.grade)return onboard();
+ const h=location.hash||"";
+ if(h.startsWith("#test=")){
+  try{const o=b64d(h.slice(6));const list=testToList(o);
+   setNav("");app.innerHTML=`<div class="card hero"><h2>📝 اختبار من معلمك</h2><p><b>${esc(o.n)}</b><br>${list.length} أسئلة</p></div><button class="btn" id="go">ابدأ الاختبار</button><button class="btn sec" id="hm">الرئيسية</button>`;
+   $("#go").onclick=()=>{history.replaceState(null,"",location.pathname);startQuiz(["custom"],"custom",list.length,{list,nofb:false,title:o.n,teacher:true})};
+   $("#hm").onclick=()=>{history.replaceState(null,"",location.pathname);go("home")};return}
+  catch(e){}}
+ home()}
+/* ---- اشرح لي ملفًا ---- */
+const SW_AR="في من على إلى الى عن مع هذا هذه ذلك تلك التي الذي الذين التى كان كانت يكون تكون هو هي هم هن أن ان إن لا ما لم لن قد كل بعد قبل عند حيث أو او ثم أي اي بين كما لكن هناك منذ خلال أيضا ايضا نحو لدى حتى إذا اذا وقد وهو وهي ومن وفي وعلى وإلى وأن وأي".split(" ");
+const SW_EN="the a an and or of to in on at is are was were be been it this that these those for with as by from not but have has had which who whom can will would should may might also than then there their they them its into about over under more most such other".split(" ");
+const STOP=new Set([...SW_AR,...SW_EN]);
+function normW(w){return w.replace(/[\u064B-\u0652\u0640]/g,"").toLowerCase()}
+function analyze(text){
+ text=text.replace(/\r/g,"\n").replace(/[ \t]+/g," ");
+ const sents=text.split(/(?<=[.!?؟۔])\s+|\n{1,}/).map(s=>s.trim()).filter(s=>s.length>=25&&s.length<=320);
+ const freq={},surf={};
+ const toks=s=>(s.match(/[\p{L}\p{N}]+/gu)||[]);
+ sents.forEach(s=>toks(s).forEach(w=>{const n=normW(w);if(n.length<3||STOP.has(n)||/^\d+$/.test(n))return;freq[n]=(freq[n]||0)+1;(surf[n]=surf[n]||{})[w]=(surf[n][w]||0)+1}));
+ const keys=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]||b.length-a.length);
+ const sc=sents.map((s,i)=>{const t=toks(s).map(normW);let v=0;t.forEach(w=>{if(freq[w])v+=freq[w]});return {i,s,v:v/Math.sqrt(t.length||1)}});
+ const summary=sc.slice().sort((a,b)=>b.v-a.v).slice(0,4).sort((a,b)=>a.i-b.i).map(x=>x.s);
+ const terms=keys.slice(0,8).map(k=>Object.entries(surf[k]).sort((a,b)=>b[1]-a[1])[0][0]);
+ const qs=[];const usedS=new Set();
+ for(const k of keys.slice(0,14)){if(qs.length>=8)break;
+  const term=Object.entries(surf[k]).sort((a,b)=>b[1]-a[1])[0][0];
+  const si=sents.findIndex((s,i)=>!usedS.has(i)&&s.length<=200&&toks(s).some(w=>normW(w)===k));
+  if(si<0)continue;usedS.add(si);
+  const s=sents[si];const blank=s.replace(new RegExp("(^|[^\\p{L}\\p{N}])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","u"),"$1_____");
+  if(blank===s)continue;
+  const ds=keys.filter(x=>x!==k&&Math.abs(x.length-k.length)<5).slice(0,12);
+  const dd=shuffle(ds).slice(0,3).map(x=>Object.entries(surf[x]).sort((a,b)=>b[1]-a[1])[0][0]);
+  if(dd.length<3)continue;
+  const o=shuffle([term,...dd]);
+  qs.push({t:"custom",lvl:0,q:wrapEn(esc("أكمل: "+blank)),o:o.map(x=>wrapEn(esc(x))),c:o.indexOf(term),e:"الكلمة الصحيحة: "+esc(term)})}
+ return {summary,terms,qs,n:sents.length}}
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)})}
+let rec=null;
+function stopDict(){if(rec){try{rec.stop()}catch(e){}rec=null}}
+function fileScreen(){setNav("file");stopDict();
+ app.innerHTML=`<div class="top"><span class="logo">📎 اشرح لي ملفًا</span></div>
+ <div class="card"><p class="mut">ارفع ملف PDF أو صورة، أو الصق نصًا أو أملِ بصوتك. بعدها يلخّص التطبيق النص ويستخرج النقاط المهمة ويعمل لك أسئلة منه.</p>
+ <input type="file" id="fl" accept=".pdf,.txt,image/*,audio/*,video/*" style="width:100%;margin:6px 0;color:inherit">
+ <div id="st" class="tag"></div>
+ <textarea id="tx" placeholder="النص يظهر هنا (تقدر تصححه أو تلصق نصك)" style="width:100%;height:150px;background:#0a1736;color:inherit;border:1px solid var(--bd);border-radius:12px;padding:10px;font:inherit;margin:6px 0"></textarea>
+ <div class="row"><button class="btn sec" id="dc">🎤 إملاء بالصوت</button><button class="btn" id="an">✨ لخّص واعمل أسئلة</button></div></div>
+ <div id="res"></div>
+ <div class="card"><b>إيه اللي بيعمله فعلًا وإيه اللي لا؟</b><div class="tag">• PDF: يستخرج النص المكتوب بدقة جيدة. الـPDF الممسوح (صور) بنقرأه بالتعرف على الحروف وقد يخطئ.<br>• الصور: التعرف على الحروف (OCR) يعمل أفضل مع الإنجليزي والخط المطبوع الواضح، والعربي أقل دقة، فراجع النص قبل التلخيص.<br>• الصوت: المتصفح لا يحوّل ملف صوت لنص. استخدم زر الإملاء أو الصق النص.<br>• الفيديو: غير مدعوم. الصق الترجمة أو النص من الفيديو.<br>• التلخيص والأسئلة آلية (تعتمد على تكرار الكلمات)، فهي لا تفهم المعنى مثل مدرس حقيقي أو ذكاء اصطناعي، ومناسبة لمراجعة سريعة.<br>• أول استخدام للـPDF/الصور يحتاج إنترنت لتحميل أدوات القراءة.</div></div>`;
+ const st=t=>$("#st").textContent=t;
+ $("#fl").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  if(f.size>25*1048576){st("الملف كبير (أكثر من 25 ميجا)");return}
+  const ty=f.type||"",nm=f.name.toLowerCase();
+  try{
+   if(ty.startsWith("audio/")||ty.startsWith("video/")){st("⚠️ المتصفح لا يحوّل ملفات الصوت والفيديو لنص. استخدم زر الإملاء أو الصق النص أو الترجمة.");return}
+   if(nm.endsWith(".txt")||ty==="text/plain"){$("#tx").value=await f.text();st("تم تحميل النص ✔");return}
+   if(ty==="application/pdf"||nm.endsWith(".pdf")){
+    st("جاري تحميل أداة قراءة PDF...");
+    await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    let out="";const np=Math.min(pdf.numPages,30);
+    for(let p=1;p<=np;p++){st("قراءة صفحة "+p+" من "+np);const pg=await pdf.getPage(p);const c=await pg.getTextContent();out+=c.items.map(i=>i.str).join(" ")+"\n"}
+    if(out.replace(/\s/g,"").length<80){
+     st("الملف يبدو ممسوحًا (صور). جاري التعرف على الحروف لأول 3 صفحات...");
+     await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+     out="";for(let p=1;p<=Math.min(3,pdf.numPages);p++){const pg=await pdf.getPage(p);const vp=pg.getViewport({scale:2});const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+      const r=await Tesseract.recognize(cv,"ara+eng",{logger:m=>{if(m.status==="recognizing text")st("OCR صفحة "+p+": "+Math.round(m.progress*100)+"%")}});out+=r.data.text+"\n"}}
+    $("#tx").value=out.trim();st(out.trim()?"تم استخراج النص ✔ راجعه ثم اضغط تلخيص":"ما لقيتش نص في الملف");return}
+   if(ty.startsWith("image/")){
+    st("جاري تحميل أداة التعرف على الحروف (أول مرة أبطأ)...");
+    await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+    const r=await Tesseract.recognize(f,"ara+eng",{logger:m=>{if(m.status==="recognizing text")st("جاري القراءة: "+Math.round(m.progress*100)+"%")}});
+    $("#tx").value=r.data.text.trim();st(r.data.text.trim()?"تم ✔ راجع النص وصحح الأخطاء قبل التلخيص":"ما لقيتش نص واضح في الصورة");return}
+   st("نوع الملف غير مدعوم")
+  }catch(err){st("تعذر قراءة الملف (تأكد من الإنترنت أو جرّب ملفًا آخر). يمكنك لصق النص يدويًا.")}};
+ $("#dc").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){st("المتصفح لا يدعم الإملاء الصوتي. جرّب Chrome على أندرويد.");return}
+  if(rec){stopDict();$("#dc").textContent="🎤 إملاء بالصوت";st("");return}
+  rec=new SR();rec.lang="ar-EG";rec.continuous=true;rec.interimResults=false;
+  rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)$("#tx").value+=(ev.results[i][0].transcript+". ")};
+  rec.onerror=()=>{st("تعذر الوصول للميكروفون أو الخدمة");stopDict();$("#dc").textContent="🎤 إملاء بالصوت"};
+  rec.onend=()=>{if(rec){try{rec.start()}catch(e){}}};
+  try{rec.start();$("#dc").textContent="⏹️ إيقاف";st("🎤 بسمعك... اتكلم (الإملاء بيحتاج إنترنت)")}catch(e){st("تعذر بدء الإملاء")}};
+ $("#an").onclick=()=>{stopDict();const txt=$("#tx").value.trim();
+  if(txt.length<120){st("النص قصير. اكتب أو الصق فقرات أكثر (120 حرفًا على الأقل).");return}
+  const r=analyze(txt);addPts(5);save();
+  $("#res").innerHTML=`<div class="card"><h3>📝 الملخص</h3>${r.summary.length?r.summary.map(s=>`<p>• ${wrapEn(esc(s))}</p>`).join(""):"<p class='mut'>لم يتم استخراج جمل مناسبة.</p>"}</div>
+  <div class="card"><h3>🔑 أهم الكلمات</h3><div class="row" style="gap:6px">${r.terms.map(t=>`<span class="chip" style="flex:0">${esc(t)}</span>`).join("")}</div></div>
+  ${r.qs.length>=3?`<button class="btn" id="qz">🧠 ابدأ اختبار من الملف (${r.qs.length} أسئلة)</button>`:`<div class="card"><p class="mut">النص مش كفاية لعمل أسئلة. جرّب نصًا أطول.</p></div>`}`;
+  if($("#qz"))$("#qz").onclick=()=>startQuiz(["custom"],"custom",r.qs.length,{list:r.qs,title:"أسئلة من ملفك"});
+  $("#res").scrollIntoView({behavior:"smooth"})}}
+/* ---- تقدمي ---- */
 function progress(){setNav("prog");
  const tot=S.hist.reduce((a,h)=>a+h.n,0),ok=S.hist.reduce((a,h)=>a+h.s,0);
  app.innerHTML=`<div class="top"><span class="logo">📈 تقدمي</span><span class="chip">🔥 ${S.streak||0} يوم</span></div>
- <div class="card"><b>${esc(S.name)||"أنت"}</b> · ${["","ابتدائي","إعدادي","ثانوي"][S.grade]}<div class="tag">${tot?`أجبت ${tot} سؤالًا، ${ok} منها صح (${Math.round(ok/tot*100)}%)`:"لسه ما بدأتش أي اختبار"}</div></div>
+ <div class="card"><b>${esc(S.name)||"أنت"}</b> · ${["","ابتدائي","إعدادي","ثانوي"][S.grade]}<div class="tag">المستوى ${lvlOf()} · ⭐ ${S.pts||0} نقطة<br>${tot?`أجبت ${tot} سؤالًا، ${ok} منها صح (${Math.round(ok/tot*100)}%)`:"لسه ما بدأتش أي اختبار"}</div></div>
+ <h3>🎖️ الشارات</h3><div class="grid">${BADGES.map(b=>{const o=b.ok();return `<div class="card mid" style="padding:10px;opacity:${o?1:.35}"><div style="font-size:28px">${b.ic}</div><div class="tag">${b.n}</div></div>`}).join("")}</div>
  ${SUBJECTS.map(s=>`<div class="card"><b>${s.ic} ${s.name}</b>${s.topics.map(t=>`<div style="margin-top:8px">${TOPICS[t].n} <span class="tag">${S.topics[t]&&S.topics[t].n?lvName(S.topics[t].a):"لم يُختبر"}</span><div class="bar"><i style="width:${masteryPct(t)}%"></i></div></div>`).join("")}</div>`).join("")}
  <h3>أخطائي الأخيرة</h3>
- ${S.wrong.length?S.wrong.slice(0,8).map(w=>`<div class="card"><div class="tag">${TOPICS[w.t].n}</div><div>${w.q}</div><div class="fb ok" style="margin-top:6px"><b>الصح:</b> ${w.ans}<div>${w.e}</div></div></div>`).join(""):`<p class="mut">لا أخطاء حتى الآن.</p>`}
+ ${S.wrong.length?S.wrong.slice(0,8).map(w=>`<div class="card"><div class="tag">${TOPICS[w.t]?TOPICS[w.t].n:""}</div><div>${w.q}</div><div class="fb ok" style="margin-top:6px"><b>الصح:</b> ${w.o?w.o[w.c]:w.ans}<div>${w.e||""}</div></div></div>`).join("")+`<button class="btn warn" id="rw">🔁 أعد أخطائي في اختبار</button>`:`<p class="mut">لا أخطاء حتى الآن.</p>`}
  <button class="btn sec" id="rs">تغيير الاسم أو المرحلة</button><button class="btn sec" id="rz">مسح التقدم</button>`;
+ if($("#rw"))$("#rw").onclick=weakQuiz;
  $("#rs").onclick=onboard;
  $("#rz").onclick=()=>{if(confirm("تمسح كل التقدم؟")){const n=S.name,g=S.grade;localStorage.removeItem(KEY);load();S.name=n;S.grade=g;save();progress()}}}
+window.addEventListener("hashchange",()=>{if((location.hash||"").startsWith("#test="))route()});
 load();
-if(!S.grade)onboard();else home();
+S.pts=S.pts||0;S.cards=S.cards||{};
+route();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>

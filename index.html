@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1530">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المدرس الذكي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="7-icon-192.png">
+<link rel="apple-touch-icon" href="7-icon-192.png">
+<title>المدرس الذكي</title>
+<style>
+:root{--bg:#0b1530;--card:#14224a;--card2:#1a2c5e;--tx:#eef3ff;--mut:#9fb0d9;--ac:#22d3b6;--ac2:#ffb020;--bad:#ff5d6c;--ok:#35d07f;--bd:#27407f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.7}
+body{background:radial-gradient(1200px 600px at 100% -10%,#1d3a8a55,transparent),radial-gradient(900px 500px at -10% 110%,#0d9c8a44,transparent),var(--bg);min-height:100vh;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+#app{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+h1,h2,h3{margin:.2em 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.logo{font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--ac),#7aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{background:var(--card2);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--mut);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,#1f48c4,#0f9d8c);border:0}
+.hero p{margin:.2em 0;color:#e6f6ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{cursor:pointer;text-align:center;padding:16px 8px}
+.sub .ic{font-size:34px}
+.sub b{display:block}
+.bar{height:8px;background:#0a1330;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#7aa7ff);border-radius:9px;transition:width .4s}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:700;background:linear-gradient(90deg,var(--ac),#2bb0ff);color:#04202b;margin:8px 0;min-height:48px}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--bd)}
+.btn.warn{background:linear-gradient(90deg,var(--ac2),#ff7a45);color:#2a1300}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.trow{display:flex;align-items:center;gap:10px;cursor:pointer}
+.trow .ic{font-size:28px}
+.trow .m{flex:1}
+.back{background:none;border:0;color:var(--ac);font-size:16px;padding:6px 0}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tabs button{flex:1;border:1px solid var(--bd);background:var(--card2);border-radius:12px;padding:9px 4px;font-size:15px;color:var(--mut)}
+.tabs button.on{background:var(--ac);color:#04202b;border-color:var(--ac);font-weight:800}
+.lesson{font-size:18px}
+.lesson p{margin:.5em 0}
+.lesson .ex{background:#0a1736;border-right:4px solid var(--ac2);border-radius:10px;padding:8px 12px;margin:10px 0}
+.q{font-size:20px;font-weight:700;margin:10px 0 12px}
+.opt{display:block;width:100%;text-align:right;background:var(--card2);border:2px solid var(--bd);border-radius:14px;padding:13px 14px;margin:8px 0;font-size:18px;min-height:52px}
+.opt.ok{border-color:var(--ok);background:#0f4a33}
+.opt.no{border-color:var(--bad);background:#58202c}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0}
+.fb.ok{background:#0f4a33;border:1px solid var(--ok)}
+.fb.no{background:#58202c;border:1px solid var(--bad)}
+.lv{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.l1{background:#1d6b4d;color:#c9ffe5}.l2{background:#7a5a10;color:#ffeaa8}.l3{background:#7a1f4a;color:#ffd0e6}
+.big{font-size:54px;text-align:center}
+.mid{text-align:center}
+.stars{font-size:34px;letter-spacing:4px}
+input[type=text]{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--bd);background:#0a1736;color:var(--tx);margin:6px 0}
+.sel{display:flex;gap:8px;margin:8px 0}
+.sel button{flex:1;border:2px solid var(--bd);background:var(--card2);border-radius:12px;padding:10px 4px}
+.sel button.on{border-color:var(--ac);background:#0f4a55}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a1330ee;backdrop-filter:blur(8px);border-top:1px solid var(--bd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{display:flex;max-width:640px;width:100%}
+nav button{flex:1;background:none;border:0;padding:9px 4px;color:var(--mut);font-size:13px}
+nav button b{display:block;font-size:22px}
+nav button.on{color:var(--ac)}
+small,.mut{color:var(--mut)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left;max-width:100%}
+.tag{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div>
+<button data-n="home"><b>🏠</b>الرئيسية</button>
+<button data-n="place"><b>🎯</b>تحديد المستوى</button>
+<button data-n="prog"><b>📈</b>تقدمي</button>
+</div></nav>
+<script>
+"use strict";
+/* ============ بيانات المواد والدروس ============ */
+const SUBJECTS=[
+ {id:"math",name:"الرياضيات",ic:"🧮",topics:["arith","frac","pct","eq","pow"]},
+ {id:"sci",name:"العلوم",ic:"🔬",topics:["states","cell","elec"]},
+ {id:"eng",name:"الإنجليزي",ic:"🔤",topics:["tense","art","prep"]}
+];
+const TOPICS={
+ arith:{n:"العمليات الحسابية",ic:"➕",L:[
+  "الجمع والطرح والضرب هي أساس كل الحساب. ابدأ دائمًا من خانة الآحاد ثم العشرات.<div class='ex'>مثال: <span class='ltr'>35 + 27</span> → آحاد: 5+7=12 (اكتب 2 وانقل 1) → عشرات: 3+2+1=6 → الناتج <span class='ltr'>62</span>.</div>",
+  "عند الضرب فكّك الرقم الكبير إلى عشرات وآحاد. وعند وجود أكثر من عملية نتبع ترتيب العمليات: الأقواس أولًا، ثم الضرب والقسمة، ثم الجمع والطرح.<div class='ex'>مثال: <span class='ltr'>23 × 4</span> = (20×4) + (3×4) = 80 + 12 = <span class='ltr'>92</span>.</div>",
+  "ترتيب العمليات هو القاعدة التي تمنع الأخطاء في العبارات الطويلة. الأقواس لها الأولوية الكاملة، ثم الأسس، ثم الضرب والقسمة من اليسار لليمين، ثم الجمع والطرح.<div class='ex'>مثال: <span class='ltr'>(3 + 5) × 4 − 6</span> = 8 × 4 − 6 = 32 − 6 = <span class='ltr'>26</span>. لو حسبنا بدون الأقواس لحصلنا على ناتج مختلف تمامًا.</div>"]},
+ frac:{n:"الكسور",ic:"½",L:[
+  "الكسر يعبّر عن جزء من كل. العدد السفلي (المقام) يقول كم جزءًا قُسم الشيء، والعلوي (البسط) يقول كم جزءًا أخذنا. لو المقامان متساويان نجمع البسطين فقط.<div class='ex'>مثال: <span class='ltr'>1/5 + 2/5 = 3/5</span>. المقام يبقى كما هو.</div>",
+  "لجمع كسرين مقامهما مختلف نوحّد المقامين أولًا (نضرب كل كسر في ما يناسبه)، ثم نجمع البسطين، ثم نختصر الناتج.<div class='ex'>مثال: <span class='ltr'>1/2 + 1/3</span> = 3/6 + 2/6 = <span class='ltr'>5/6</span>.</div>",
+  "في الضرب لا نحتاج توحيد المقامات: نضرب بسطًا في بسط ومقامًا في مقام ثم نختصر. وفي القسمة نقلب الكسر الثاني ونضرب.<div class='ex'>مثال: <span class='ltr'>2/3 ÷ 4/5</span> = 2/3 × 5/4 = 10/12 = <span class='ltr'>5/6</span>.</div>"]},
+ pct:{n:"النسبة المئوية",ic:"%",L:[
+  "النسبة المئوية معناها «من كل 100». 50% يعني النصف، و25% يعني الربع، و10% يعني العُشر.<div class='ex'>مثال: 10% من 80 هي 80 ÷ 10 = <span class='ltr'>8</span>.</div>",
+  "لحساب نسبة من عدد نضرب العدد في النسبة ونقسم على 100. أو نبدأ بـ10% ونضاعفها.<div class='ex'>مثال: 35% من 60 → 60 × 35 ÷ 100 = <span class='ltr'>21</span>.</div>",
+  "الزيادة والخصم: السعر بعد زيادة 20% = السعر × 1.20، وبعد خصم 20% = السعر × 0.80. وللسؤال «كم بالمئة؟» نقسم الجزء على الكل ونضرب في 100.<div class='ex'>مثال: 15 من 60 → 15 ÷ 60 × 100 = <span class='ltr'>25%</span>.</div>"]},
+ eq:{n:"المعادلات",ic:"𝑥",L:[
+  "المعادلة ميزان متوازن. أي شيء نفعله في كفة نفعله في الكفة الأخرى. هدفنا أن نترك x لوحده.<div class='ex'>مثال: <span class='ltr'>x + 4 = 9</span> → نطرح 4 من الطرفين → <span class='ltr'>x = 5</span>.</div>",
+  "نحل بخطوتين: أولًا نتخلص من الجمع أو الطرح، ثم نقسم على معامل x.<div class='ex'>مثال: <span class='ltr'>3x + 2 = 14</span> → 3x = 12 → <span class='ltr'>x = 4</span>.</div>",
+  "عند وجود x في الطرفين نجمع حدود x في طرف والأعداد في الطرف الآخر. تذكر أن الحد ينقل مع تغيير إشارته.<div class='ex'>مثال: <span class='ltr'>5x + 1 = 2x + 10</span> → 3x = 9 → <span class='ltr'>x = 3</span>. وللتأكد نعوّض: 16 = 16 ✔.</div>"]},
+ pow:{n:"الأسس والجذور",ic:"√",L:[
+  "المربع هو ضرب العدد في نفسه. والجذر التربيعي هو العملية العكسية.<div class='ex'>مثال: <span class='ltr'>5² = 5×5 = 25</span>، و<span class='ltr'>√25 = 5</span>.</div>",
+  "الأس يخبرنا كم مرة نضرب العدد في نفسه. <span class='ltr'>2³ = 2×2×2 = 8</span>. والجذر يسأل: أي عدد مربعه يساوي هذا الرقم؟<div class='ex'>مثال: <span class='ltr'>√144 = 12</span> لأن <span class='ltr'>12 × 12 = 144</span>.</div>",
+  "قواعد الأسس: عند ضرب نفس الأساس نجمع الأسس (<span class='ltr'>aᵐ × aⁿ = aᵐ⁺ⁿ</span>)، وعند القسمة نطرح الأسس (<span class='ltr'>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</span>).<div class='ex'>مثال: 2⁵ × 2³ = 2⁸ = <span class='ltr'>256</span>.</div>"]},
+ states:{n:"حالات المادة",ic:"🧊",L:[
+  "المادة حولنا في ثلاث حالات: صلبة مثل الحجر، وسائلة مثل الماء، وغازية مثل الهواء.<div class='ex'>الثلج صلب، والماء سائل، وبخار الماء غاز، وهي كلها نفس المادة.</div>",
+  "في الصلب الجزيئات متراصة وتهتز مكانها فيكون له شكل وحجم ثابتان. في السائل تنزلق فله حجم ثابت وشكل الإناء. في الغاز تتحرك بحرية فيملأ أي وعاء. التسخين والتبريد يغيّران الحالة: انصهار، تبخر، تكثف، تجمد.<div class='ex'>الجليد ← انصهار ← ماء ← تبخر ← بخار.</div>",
+  "الفرق بين الحالات هو طاقة حركة الجزيئات وقوة التجاذب بينها. عند التسخين تزداد الطاقة الحركية فتضعف الروابط. الماء النقي ينصهر عند 0°C ويغلي عند 100°C عند الضغط الجوي العادي. التسامي هو التحول من صلب إلى غاز مباشرة كالنفثالين.<div class='ex'>الغاز قابل للانضغاط لأن المسافات بين جزيئاته كبيرة.</div>"]},
+ cell:{n:"الخلية",ic:"🧫",L:[
+  "الخلية هي وحدة بناء كل كائن حي، مثل الطوب في البيت. لها نواة تتحكم في الخلية.<div class='ex'>جسمك مكوّن من ملايين الخلايا الصغيرة.</div>",
+  "للخلية أجزاء، لكل منها وظيفة: النواة تتحكم، الميتوكوندريا تنتج الطاقة، الغشاء الخلوي ينظم الدخول والخروج. الخلية النباتية فيها زيادة: جدار خلوي وبلاستيدات خضراء للبناء الضوئي.<div class='ex'>الورقة الخضراء خضراء بسبب الكلوروفيل داخل البلاستيدات.</div>",
+  "الخلايا نوعان: بدائية النواة (البكتيريا) مادتها الوراثية حرة بلا غلاف، وحقيقية النواة (النبات والحيوان والإنسان) لها نواة حقيقية بغشاء. الريبوسومات تبني البروتينات وفق تعليمات الـDNA.<div class='ex'>الأميبا كائن كامل من خلية واحدة يقوم بكل وظائف الحياة.</div>"]},
+ elec:{n:"الكهرباء",ic:"⚡",L:[
+  "التيار الكهربي هو سريان الشحنات في سلك مغلق. المواد الموصلة مثل النحاس تسمح بمروره، والعازلة مثل البلاستيك لا تسمح.<div class='ex'>لهذا تكون الأسلاك نحاسية والغلاف الخارجي بلاستيك.</div>",
+  "العلاقة بين الجهد (V) والتيار (I) والمقاومة (R) هي قانون أوم: <span class='ltr'>V = I × R</span>. التيار يُقاس بالأمبير والجهد بالفولت والمقاومة بالأوم. في التوازي كل مصباح له مسار مستقل، فلو احترق واحد تعمل الباقي.<div class='ex'>تيار 2 أمبير في مقاومة 5 أوم → الجهد = 10 فولت (<span class='ltr'>2 × 5 = 10</span>).</div>",
+  "المقاومات على التوالي تُجمع: <span class='ltr'>R = R₁ + R₂</span>. وعلى التوازي: <span class='ltr'>1/R = 1/R₁ + 1/R₂</span>، وللمقاومتين <span class='ltr'>R = (R₁×R₂)/(R₁+R₂)</span>. مقاومة التوازي دائمًا أصغر من أصغر مقاومة.<div class='ex'>6Ω و3Ω على التوازي = <span class='ltr'>18/9 = 2Ω</span>.</div>"]},
+ tense:{n:"الأزمنة (Tenses)",ic:"⏳",L:[
+  "المضارع البسيط للعادات: He plays. نضيف s للمفرد الغائب (he, she, it). والماضي البسيط لما حدث وانتهى: I played / I went.<div class='ex'>She goes to school every day. Yesterday she went to the park.</div>",
+  "المضارع المستمر لما يحدث الآن (am/is/are + ing). الماضي المستمر (was/were + ing) لحدث كان مستمرًا وقت حدث آخر. المضارع التام (have/has + p.p) يربط الماضي بالحاضر.<div class='ex'>He was doing his homework when I called. She has lived here since 2020.</div>",
+  "الماضي التام (had + p.p) للحدث الأسبق بين حدثين في الماضي. الشرط الثاني (If + past, would + verb) لموقف غير حقيقي، وفيه نستخدم were مع كل الضمائر.<div class='ex'>By the time we arrived, the film had started. If I were you, I would study.</div>"]},
+ art:{n:"أدوات التعريف (a / an / the)",ic:"📘",L:[
+  "نستخدم a قبل الصوت الساكن، و an قبل صوت العلة (a e i o u).<div class='ex'>a book, an apple, an egg.</div>",
+  "the نستخدمها لشيء معروف أو وحيد: the sun, the Nile. ولا نستخدم أداة قبل الرياضات واللغات وأسماء الوجبات: play football.<div class='ex'>I play football. The Nile is long.</div>",
+  "الاعتماد على النطق وليس الحرف: an hour و an honest man (h صامتة)، لكن a university (تُنطق يو). وبعض العبارات الثابتة بلا أداة مثل go to bed.<div class='ex'>a university, an hour, go to bed.</div>"]},
+ prep:{n:"حروف الجر (Prepositions)",ic:"📍",L:[
+  "on لشيء فوق سطح، in داخل شيء، at لمكان أو وقت محدد.<div class='ex'>The book is on the table. I wake up at 7.</div>",
+  "للزمن: at مع الساعة، on مع الأيام والتواريخ، in مع الشهور والسنوات والفصول.<div class='ex'>at 5 o'clock, on Friday, in August, in 2026.</div>",
+  "بعض الصفات والأفعال لها حرف جر ثابت يجب حفظه: interested in, afraid of, good at, depend on, listen to.<div class='ex'>She is good at math. He is afraid of spiders.</div>"]}
+};
+/* ===== بنك الأسئلة الثابت: [مستوى, السؤال, الاختيارات, رقم الصحيحة, الشرح] ===== */
+const BANK={
+states:[
+[1,"ما حالات المادة الثلاث؟",["صلبة وسائلة وغازية","حارة وباردة ودافئة","ثقيلة وخفيفة ومتوسطة","ماء وهواء وتراب"],0,"المادة تكون صلبة أو سائلة أو غازية."],
+[1,"الماء عندما يتجمد يتحول إلى:",["بخار","ثلج (صلب)","هواء","زيت"],1,"التجمد هو تحول السائل إلى صلب."],
+[1,"أي مما يلي غاز؟",["الحديد","الزيت","بخار الماء","الخشب"],2,"بخار الماء هو الماء في الحالة الغازية."],
+[2,"تحول السائل إلى غاز يسمى:",["الانصهار","التجمد","التبخر","التكثف"],2,"التبخر هو تحول السائل إلى غاز بالتسخين."],
+[2,"أي حالة لها حجم ثابت وشكل غير ثابت؟",["الصلبة","السائلة","الغازية","كلها"],1,"السائل يأخذ شكل الإناء لكن حجمه لا يتغير."],
+[2,"تحول الغاز إلى سائل عند التبريد يسمى:",["تكثف","تبخر","انصهار","تسامي"],0,"التكثف عكس التبخر، مثل قطرات الندى على كوب بارد."],
+[3,"عند تسخين مادة، ما الذي يزداد؟",["سرعة حركة جزيئاتها","عدد جزيئاتها","حجم كل جزيء","كتلة كل جزيء"],0,"التسخين يزيد الطاقة الحركية للجزيئات."],
+[3,"درجة غليان الماء النقي عند الضغط الجوي العادي:",["0°C","50°C","100°C","150°C"],2,"الماء النقي يغلي عند 100 درجة مئوية."],
+[3,"لماذا يمكن ضغط الغاز بسهولة؟",["لأن جزيئاته ثقيلة","لأن المسافات بين جزيئاته كبيرة","لأن جزيئاته ساكنة","لأنه بلا كتلة"],1,"الفراغات الكبيرة بين الجزيئات تسمح بتقريبها."]],
+cell:[
+[1,"وحدة بناء الكائن الحي هي:",["الذرة","الخلية","العضو","الدم"],1,"الخلية هي الوحدة الأساسية لبناء الكائنات الحية."],
+[1,"الجزء الذي يتحكم في أنشطة الخلية:",["النواة","الجدار","الماء","الغشاء"],0,"النواة هي مركز التحكم."],
+[1,"الخلية النباتية تختلف عن الحيوانية بوجود:",["نواة","جدار خلوي","غشاء","سيتوبلازم"],1,"الجدار الخلوي موجود في النبات فقط."],
+[2,"العضية المسؤولة عن إنتاج الطاقة:",["الميتوكوندريا","النواة","الريبوسوم","الفجوة"],0,"الميتوكوندريا هي محطة الطاقة في الخلية."],
+[2,"البناء الضوئي يحدث في:",["الميتوكوندريا","النواة","البلاستيدات الخضراء","الغشاء"],2,"البلاستيدات الخضراء تحتوي الكلوروفيل."],
+[2,"وظيفة الغشاء الخلوي:",["إنتاج الطاقة","التحكم في دخول وخروج المواد","تخزين DNA","بناء البروتين"],1,"الغشاء يتحكم فيما يدخل الخلية ويخرج منها."],
+[3,"أي مما يلي كائن وحيد الخلية؟",["الأميبا","القطة","الشجرة","السمكة"],0,"الأميبا كائن كامل من خلية واحدة."],
+[3,"الريبوسومات وظيفتها:",["بناء البروتينات","إنتاج الطاقة","البناء الضوئي","حفظ الماء"],0,"الريبوسومات تصنع البروتينات."],
+[3,"لماذا تسمى البكتيريا بدائية النواة؟",["لأنها بلا خلايا","لأن مادتها الوراثية حرة بلا غلاف نووي","لأن لها نواتين","لأنها نباتية"],1,"ليس لها نواة محاطة بغشاء."]],
+elec:[
+[1,"وحدة قياس التيار الكهربي:",["الفولت","الأمبير","الأوم","الواط"],1,"التيار يُقاس بالأمبير."],
+[1,"أي مادة موصلة للكهرباء؟",["البلاستيك","الخشب","النحاس","المطاط"],2,"المعادن مثل النحاس موصلة جيدة."],
+[1,"أي مادة عازلة؟",["الحديد","الألومنيوم","البلاستيك","الفضة"],2,"البلاستيك لا يسمح بمرور التيار."],
+[2,"جهد 10V ومقاومة 5Ω، ما شدة التيار؟ (قانون أوم: I = V ÷ R)",["50A","5A","2A","15A"],2,"I = 10 ÷ 5 = 2 أمبير."],
+[2,"جهاز قياس فرق الجهد:",["الأميتر","الفولتميتر","الجلفانومتر","الترمومتر"],1,"الفولتميتر يوصل على التوازي لقياس الجهد."],
+[2,"مصابيح على التوازي، احترق أحدها. ماذا يحدث للباقي؟",["تنطفئ كلها","تعمل","تضعف فقط","تحترق"],1,"كل مصباح له مسار مستقل."],
+[3,"مقاومة 12Ω وجهد 24V، شدة التيار:",["288A","2A","12A","0.5A"],1,"I = 24 ÷ 12 = 2A."],
+[3,"مقاومتان 4Ω و6Ω على التوالي، المحصلة:",["2.4Ω","10Ω","24Ω","5Ω"],1,"على التوالي نجمع: 4 + 6 = 10Ω."],
+[3,"مقاومتان 6Ω و3Ω على التوازي، المحصلة:",["9Ω","2Ω","18Ω","4.5Ω"],1,"(6×3) ÷ (6+3) = 18 ÷ 9 = 2Ω."]],
+tense:[
+[1,"She ___ to school every day.",["go","goes","going","gone"],1,"المفرد الغائب في المضارع البسيط يأخذ s."],
+[1,"I ___ a student.",["is","are","am","be"],2,"مع I نستخدم am."],
+[1,"Look! The children ___ in the garden.",["play","plays","are playing","played"],2,"Look! تدل على حدث يحدث الآن، فنستخدم المضارع المستمر."],
+[2,"Yesterday we ___ to the park.",["go","went","gone","going"],1,"yesterday تدل على الماضي البسيط، وماضي go هو went."],
+[2,"He ___ his homework when I called.",["was doing","is doing","does","has done"],0,"حدث كان مستمرًا وقت حدث آخر: الماضي المستمر."],
+[2,"She has ___ in Cairo since 2020.",["live","lived","living","lives"],1,"has + اسم المفعول (past participle) = lived."],
+[3,"By the time we arrived, the film ___.",["started","starts","had already started","was start"],2,"الحدث الأسبق في الماضي يأخذ الماضي التام."],
+[3,"If I ___ you, I would study more.",["am","was","were","be"],2,"في الشرط الثاني نستخدم were مع كل الضمائر."],
+[3,"I ___ him for ten years.",["know","knew","have known","am knowing"],2,"for ten years مع حالة مستمرة للآن: المضارع التام."]],
+art:[
+[1,"I have ___ apple.",["a","an","the","no article"],1,"apple تبدأ بصوت علة فنستخدم an."],
+[1,"She is ___ teacher.",["a","an","the","no article"],0,"teacher تبدأ بصوت ساكن فنستخدم a."],
+[1,"___ sun rises in the east.",["A","An","The","No article"],2,"الشمس وحيدة ومعروفة فنستخدم the."],
+[2,"He is ___ honest man.",["a","an","the","no article"],1,"الـh في honest صامتة، فالنطق يبدأ بعلة: an."],
+[2,"___ Nile is a long river.",["A","An","The","No article"],2,"أسماء الأنهار تأخذ the."],
+[2,"I play ___ football every day.",["a","an","the","no article"],3,"لا نستخدم أداة قبل أسماء الرياضات."],
+[3,"She is ___ best student in the class.",["a","an","the","no article"],2,"صيغة التفضيل (best) تأخذ the."],
+[3,"___ university is near my house.",["A","An","The","No article"],0,"university تُنطق بصوت «يو» (ساكن) فنستخدم a."],
+[3,"I go to ___ bed at ten.",["a","an","the","no article"],3,"العبارة الثابتة go to bed بلا أداة."]],
+prep:[
+[1,"The book is ___ the table.",["on","in","at","of"],0,"on لشيء فوق سطح."],
+[1,"I wake up ___ 7 o'clock.",["on","in","at","to"],2,"at مع الساعة."],
+[1,"She lives ___ Egypt.",["on","at","in","to"],2,"in مع الدول والمدن."],
+[2,"My birthday is ___ August.",["on","in","at","to"],1,"in مع الشهور."],
+[2,"We meet ___ Friday.",["in","at","on","of"],2,"on مع الأيام."],
+[2,"The shoes are ___ the bed (below it).",["under","on","at","between"],0,"under تعني «تحت»."],
+[3,"He is interested ___ science.",["on","in","at","of"],1,"interested in."],
+[3,"She is afraid ___ spiders.",["from","at","of","in"],2,"afraid of."],
+[3,"She is very good ___ solving problems.",["in","at","on","of"],1,"good at."]]
+};
+/* ===== مولدات الرياضيات (أسئلة لا تنتهي) ===== */
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[ri(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const L=s=>`<span class="ltr">${s}</span>`;
+function fr(n,d){const g=gcd(Math.abs(n),d);n/=g;d/=g;return d===1?String(n):n+"/"+d}
+function numOpts(ans,extra,fmt=String){
+  const s=new Set([ans]);extra.forEach(e=>{if(e!==ans&&e>=0||e<0)s.add(e)});
+  let k=1;while(s.size<4){s.add(ans+k*(k%2?1:-1)*pick([1,2,10]));k++;if(k>40)break}
+  return [...s].slice(0,4).map(fmt)}
+function strOpts(ans,extra){
+  const s=new Set([ans]);extra.forEach(e=>s.add(e));
+  while(s.size<4){s.add(ri(1,9)+"/"+ri(2,12))}
+  return [...s].slice(0,4)}
+const GEN={
+arith(l){
+ if(l===1){ if(Math.random()<.5){const a=ri(12,89),b=ri(11,60);const r=a+b;return {q:L(`${a} + ${b} = ؟`),ans:String(r),ds:numOpts(r,[r+10,r-10,r+1]).map(String),exp:`نجمع الآحاد ثم العشرات: ${a} + ${b} = ${r}`}}
+  const a=ri(40,99),b=ri(11,39);const r=a-b;return {q:L(`${a} − ${b} = ؟`),ans:String(r),ds:numOpts(r,[r+10,r-10,r+1]).map(String),exp:`${a} − ${b} = ${r}`}}
+ if(l===2){const a=ri(12,49),b=ri(3,9);const r=a*b;const t=a-a%10;return {q:L(`${a} × ${b} = ؟`),ans:String(r),ds:numOpts(r,[r+b,r-10,r+10]).map(String),exp:`(${t}×${b}) + (${a%10}×${b}) = ${t*b} + ${(a%10)*b} = ${r}`}}
+ const a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(1,20);const r=(a+b)*c-d;
+ return {q:L(`(${a} + ${b}) × ${c} − ${d} = ؟`),ans:String(r),ds:numOpts(r,[a+b*c-d,(a+b)*(c-d),r+d]).map(String),exp:`الأقواس أولًا: ${a+b}، ثم الضرب: ${(a+b)*c}، ثم الطرح: ${r}`}},
+frac(l){
+ if(l===1){const d=ri(4,9),a=ri(1,d-3),b=ri(1,d-1-a);const ans=fr(a+b,d);
+  return {q:L(`${a}/${d} + ${b}/${d} = ؟`),ans,ds:strOpts(ans,[fr(a+b,2*d),fr(a+b+1,d),fr(a*b,d)]),exp:`المقامان متساويان، نجمع البسطين فقط: (${a}+${b})/${d} = ${ans}`}}
+ if(l===2){const ds=[2,3,4,6];let b=pick(ds),d=pick(ds);while(d===b)d=pick(ds);
+  const a=ri(1,b-1),c=ri(1,d-1);const ans=fr(a*d+c*b,b*d);
+  return {q:L(`${a}/${b} + ${c}/${d} = ؟`),ans,ds:strOpts(ans,[fr(a+c,b+d),fr(a+c,b*d),fr(a*d+c*b,b+d)]),exp:`نوحّد المقامين (${b*d}): ${a*d}/${b*d} + ${c*b}/${b*d} = ${a*d+c*b}/${b*d} = ${ans}`}}
+ const b=ri(2,7),d=ri(2,7),a=ri(1,b+2),c=ri(1,d+2);
+ if(Math.random()<.5){const ans=fr(a*c,b*d);return {q:L(`${a}/${b} × ${c}/${d} = ؟`),ans,ds:strOpts(ans,[fr(a*d,b*c),fr(a+c,b+d),fr(a*c,b+d)]),exp:`بسط في بسط ومقام في مقام: ${a*c}/${b*d} = ${ans}`}}
+ const ans=fr(a*d,b*c);return {q:L(`${a}/${b} ÷ ${c}/${d} = ؟`),ans,ds:strOpts(ans,[fr(a*c,b*d),fr(a*d+b*c,b*d),fr(b*c,a*d)]),exp:`نقلب الكسر الثاني ونضرب: ${a}/${b} × ${d}/${c} = ${a*d}/${b*c} = ${ans}`}},
+pct(l){
+ const f=v=>v+"%";
+ if(l===1){const p=pick([10,50,25]),n=ri(2,15)*20;const r=n*p/100;return {q:L(`${p}% من ${n} = ؟`),ans:String(r),ds:numOpts(r,[r*2,n-r,r+10]).map(String),exp:`${p}% = ${p}/100، إذن ${n} × ${p} ÷ 100 = ${r}`}}
+ if(l===2){const p=ri(1,19)*5,n=ri(1,10)*20;const r=n*p/100;return {q:L(`${p}% من ${n} = ؟`),ans:String(r),ds:numOpts(r,[r*2,n-r,r+5,r/2|0]).map(String),exp:`${n} × ${p} ÷ 100 = ${r}`}}
+ const t=ri(0,2);
+ if(t===0){const n=ri(2,10)*20,p=pick([10,20,25,50]);const r=n*(100+p)/100;return {q:`سعر سلعة ${L(n)} جنيه زاد بنسبة ${L(p+"%")}. السعر الجديد؟`,ans:String(r),ds:numOpts(r,[n+p,n*p/100,n-n*p/100]).map(String),exp:`الزيادة = ${n*p/100}، السعر الجديد = ${n} + ${n*p/100} = ${r}`}}
+ if(t===1){const n=ri(2,10)*20,p=pick([10,20,25,50]);const r=n*(100-p)/100;return {q:`سعر سلعة ${L(n)} جنيه عليها خصم ${L(p+"%")}. السعر بعد الخصم؟`,ans:String(r),ds:numOpts(r,[n-p,n*p/100,n+n*p/100]).map(String),exp:`الخصم = ${n*p/100}، السعر بعد الخصم = ${n} − ${n*p/100} = ${r}`}}
+ const b=ri(2,10)*20,p=pick([10,20,25,40,50,75]),a=b*p/100;return {q:`${L(a)} تمثل كم بالمئة من ${L(b)}؟`,ans:p+"%",ds:numOpts(p,[p+5,p*2>100?p-10:p*2,100-p]).map(x=>x+"%"),exp:`${a} ÷ ${b} × 100 = ${p}%`}},
+eq(l){
+ const term=(c,v)=>c===1?v:c+v;
+ if(l===1){const a=ri(2,15),x=ri(2,20);if(Math.random()<.5)return {q:L(`x + ${a} = ${x+a}`)+"، قيمة x؟",ans:String(x),ds:numOpts(x,[x+a,x+2*a,x-1]).map(String),exp:`نطرح ${a} من الطرفين: x = ${x+a} − ${a} = ${x}`};
+  return {q:L(`x − ${a} = ${x}`)+"، قيمة x؟",ans:String(x+a),ds:numOpts(x+a,[x-a,a,x]).map(String),exp:`نضيف ${a} للطرفين: x = ${x} + ${a} = ${x+a}`}}
+ if(l===2){const a=ri(2,9),x=ri(2,12),b=ri(1,20),c=a*x+b;return {q:L(`${a}x + ${b} = ${c}`)+"، قيمة x؟",ans:String(x),ds:numOpts(x,[c-b,x+1,x-1,(c+b)/a|0]).map(String),exp:`نطرح ${b}: ${a}x = ${c-b}، ثم نقسم على ${a}: x = ${x}`}}
+ const a=ri(3,9),c=ri(1,a-1),x=ri(1,12),b=ri(0,20),d=(a-c)*x+b;
+ return {q:L(`${term(a,"x")} + ${b} = ${term(c,"x")} + ${d}`)+"، قيمة x؟",ans:String(x),ds:numOpts(x,[x+1,x-1,x+2,(d-b)/(a+c)|0]).map(String),exp:`نجمع حدود x: ${a-c}x = ${d} − ${b} = ${d-b}، إذن x = ${x}`}},
+pow(l){
+ if(l===1){const n=ri(2,12);return {q:L(`${n}² = ؟`),ans:String(n*n),ds:numOpts(n*n,[n*2,n*n+n,n*n-n]).map(String),exp:`${n}² = ${n} × ${n} = ${n*n}`}}
+ if(l===2){if(Math.random()<.5){const k=ri(3,8);return {q:L(`2<sup>${k}</sup> = ؟`),ans:String(2**k),ds:numOpts(2**k,[2*k,2**(k-1),2**(k+1)]).map(String),exp:`نضرب 2 في نفسه ${k} مرات = ${2**k}`}}
+  const n=ri(6,15);return {q:L(`√${n*n} = ؟`),ans:String(n),ds:numOpts(n,[n+1,n-1,n*2]).map(String),exp:`لأن ${n} × ${n} = ${n*n}`}}
+ const t=ri(0,2);
+ if(t===0){const a=ri(3,9),b=ri(3,9);const r=a*a+b*b;return {q:L(`${a}² + ${b}² = ؟`),ans:String(r),ds:numOpts(r,[(a+b)**2,a*a+b,r+2*a]).map(String),exp:`${a*a} + ${b*b} = ${r}`}}
+ if(t===1){const m=ri(2,6),n=ri(2,6),b=pick([2,3,5]);return {q:L(`${b}<sup>${m}</sup> × ${b}<sup>${n}</sup> = ${b}<sup>؟</sup>`),ans:String(m+n),ds:numOpts(m+n,[m*n,m+n+1,Math.abs(m-n)]).map(String),exp:`عند ضرب نفس الأساس نجمع الأسس: ${m} + ${n} = ${m+n}`}}
+ const m=ri(6,10),n=ri(2,5),b=pick([2,3,5]);return {q:L(`${b}<sup>${m}</sup> ÷ ${b}<sup>${n}</sup> = ${b}<sup>؟</sup>`),ans:String(m-n),ds:numOpts(m-n,[m+n,m*n,m-n+1]).map(String),exp:`عند القسمة نطرح الأسس: ${m} − ${n} = ${m-n}`}}
+};
+/* ============ الحالة والتخزين ============ */
+const KEY="smart_tutor_v1";
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||typeof S!=="object")S={};
+ S.name=S.name||"";S.grade=S.grade||0;S.topics=S.topics||{};S.streak=S.streak||0;S.last=S.last||"";S.wrong=S.wrong||[];S.hist=S.hist||[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const gradeBase=g=>g===1?1.2:g===2?1.8:g===3?2.3:1.8;
+const lvName=a=>a<1.7?"مبتدئ":a<2.4?"متوسط":"متقدم";
+const lvNum=a=>a<1.7?1:a<2.4?2:3;
+const ab=t=>S.topics[t]&&S.topics[t].a?S.topics[t].a:gradeBase(S.grade);
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const today=()=>new Date().toISOString().slice(0,10);
+function touchStreak(){const t=today();if(S.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;save()}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function subjOf(t){return SUBJECTS.find(s=>s.topics.includes(t))}
+function masteryPct(t){const x=S.topics[t];if(!x||!x.n)return 0;return Math.round(((x.a-1)/2)*0.6*100+x.acc*40)}
+function subjPct(s){const v=s.topics.map(masteryPct);return Math.round(v.reduce((a,b)=>a+b,0)/v.length)}
+/* ============ الشاشات ============ */
+let nav="home";
+function setNav(n){nav=n;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.n===n))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.n));
+function go(n,arg){window.scrollTo(0,0);
+ if(!S.grade&&n!=="onboard"){return onboard()}
+ if(n==="home")home();else if(n==="place")placement();else if(n==="prog")progress();else if(n==="subject")subject(arg);else if(n==="topic")topic(arg)}
+function onboard(){setNav("");
+ let g=0;
+ app.innerHTML=`<div class="card hero"><h1>أهلًا بك في المدرس الذكي 👋</h1><p>أشرح لك الدروس بمستواك، وأصمم لك اختبارات تتكيف مع إجاباتك.</p></div>
+ <div class="card"><b>اسمك؟</b><input type="text" id="nm" placeholder="اكتب اسمك" value="${esc(S.name)}">
+ <b>مرحلتك الدراسية؟</b><div class="sel" id="gr"><button data-g="1">ابتدائي</button><button data-g="2">إعدادي</button><button data-g="3">ثانوي</button></div>
+ <small class="mut">ده بس لتحديد نقطة البداية. الاختبار الأول هيظبط مستواك الحقيقي.</small>
+ <button class="btn" id="go">يلا نبدأ</button></div>`;
+ document.querySelectorAll("#gr button").forEach(b=>b.onclick=()=>{g=+b.dataset.g;document.querySelectorAll("#gr button").forEach(x=>x.classList.toggle("on",x===b))});
+ $("#go").onclick=()=>{if(!g){alert("اختر مرحلتك الدراسية");return}S.name=$("#nm").value.trim().slice(0,20);S.grade=g;save();go("home")}}
+function home(){setNav("home");
+ const weak=Object.keys(S.topics).filter(t=>TOPICS[t]&&S.topics[t].n).sort((a,b)=>S.topics[a].a-S.topics[b].a)[0];
+ app.innerHTML=`<div class="top"><span class="logo">🎓 المدرس الذكي</span><span class="chip">🔥 ${S.streak||0} يوم</span></div>
+ <div class="card hero"><h2>${S.name?"أهلًا "+esc(S.name):"أهلًا"} 👋</h2><p>اختر مادة، اقرأ الشرح بمستواك، ثم اختبر نفسك. الاختبار يرفع مستوى الأسئلة لو أجبت صح، ويخفضه لو تعثرت.</p></div>
+ ${weak?`<div class="card trow" id="wk"><span class="ic">🎯</span><div class="m"><b>اقتراح لك: ${TOPICS[weak].n}</b><div class="tag">مستواك الحالي ${lvName(ab(weak))}، تدرب عليه الآن</div></div><span>◀</span></div>`:""}
+ <div class="grid">${SUBJECTS.map(s=>`<div class="card sub" data-s="${s.id}"><div class="ic">${s.ic}</div><b>${s.name}</b><div class="tag">${s.topics.length} دروس</div><div class="bar"><i style="width:${subjPct(s)}%"></i></div></div>`).join("")}</div>
+ <button class="btn warn" id="pl">🎯 اختبار تحديد المستوى (10 أسئلة)</button>
+ <p class="mut mid"><small>التقدم محفوظ على جهازك فقط. بدون حساب وبدون إنترنت.</small></p>`;
+ document.querySelectorAll(".sub").forEach(e=>e.onclick=()=>go("subject",e.dataset.s));
+ $("#pl").onclick=()=>go("place");if(weak)$("#wk").onclick=()=>go("topic",weak)}
+function subject(id){setNav("home");const s=SUBJECTS.find(x=>x.id===id);
+ app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>${s.ic} ${s.name}</h2>
+ ${s.topics.map(t=>`<div class="card trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">مستواك: ${lvName(ab(t))}${S.topics[t]&&S.topics[t].n?"":" (تقديري)"}</div><div class="bar"><i style="width:${masteryPct(t)}%"></i></div></div><span>◀</span></div>`).join("")}
+ <button class="btn" id="qa">اختبار شامل في ${s.name}</button>`;
+ $("#bk").onclick=()=>go("home");
+ document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>go("topic",e.dataset.t));
+ $("#qa").onclick=()=>startQuiz(s.topics,"subject:"+id)}
+function topic(t,lv){setNav("home");const T=TOPICS[t];lv=lv||lvNum(ab(t));
+ const names=["مبسّط","عادي","متعمّق"];
+ app.innerHTML=`<button class="back" id="bk">▶ رجوع</button><h2>${T.ic} ${T.n}</h2>
+ <div class="tabs">${[1,2,3].map(i=>`<button data-l="${i}" class="${i===lv?"on":""}">${names[i-1]}</button>`).join("")}</div>
+ <div class="card lesson">${T.L[lv-1]}</div>
+ <div class="row">${lv>1?`<button class="btn sec" id="simp">أبسط من كده</button>`:""}${lv<3?`<button class="btn sec" id="deep">أعمق شوية</button>`:""}</div>
+ <button class="btn" id="qz">ابدأ اختبار ${T.n}</button>
+ <p class="mut"><small>مستواك المقدّر: ${lvName(ab(t))}. الشرح اتفتح على المستوى المناسب، وتقدر تغيّره.</small></p>`;
+ $("#bk").onclick=()=>go("subject",subjOf(t).id);
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>topic(t,+b.dataset.l));
+ if($("#simp"))$("#simp").onclick=()=>topic(t,lv-1);if($("#deep"))$("#deep").onclick=()=>topic(t,lv+1);
+ $("#qz").onclick=()=>startQuiz([t],"topic:"+t)}
+/* ============ محرك الاختبار التكيفي ============ */
+let Q=null;
+const wrapM=h=>h.replace(/[0-9x²√(][0-9x+\-−×÷=\/()%.²√ ]*[0-9x²)%]/g,m=>`<span class="ltr">${m}</span>`);
+const wrapEn=h=>/^[A-Za-z_]/.test(h)?`<span class="ltr">${h}</span>`:h;
+function makeQ(t,lvl,used){
+ if(GEN[t]){const g=GEN[t](lvl);const opts=shuffle([g.ans,...g.ds.filter(x=>x!==g.ans)].slice(0,4));return {t,lvl,q:g.q,o:opts,c:opts.indexOf(g.ans),e:wrapM(g.exp),id:null}}
+ const pool=BANK[t].map((r,i)=>({r,i})).filter(x=>!used.has(t+x.i));
+ if(!pool.length)return null;
+ pool.sort((a,b)=>Math.abs(a.r[0]-lvl)-Math.abs(b.r[0]-lvl)||Math.random()-.5);
+ const best=pool.filter(x=>Math.abs(x.r[0]-lvl)===Math.abs(pool[0].r[0]-lvl));const p=pick(best);
+ const idx=shuffle([0,1,2,3]);const opts=idx.map(i=>p.r[2][i]);
+ return {t,lvl:p.r[0],q:wrapEn(esc(p.r[1])),o:opts.map(x=>wrapEn(esc(x))),c:idx.indexOf(p.r[3]),e:wrapEn(wrapM(esc(p.r[4]))),id:t+p.i}}
+function startQuiz(topics,mode,len){
+ const place=mode==="place";
+ Q={topics,mode,len:len||(place?10:8),i:0,score:0,used:new Set(),a:{},log:[],cur:null,done:false,byT:{}};
+ topics.forEach(t=>{Q.a[t]=place?gradeBase(S.grade):ab(t)});
+ touchStreak();nextQ()}
+function nextQ(){
+ if(Q.i>=Q.len)return finish();
+ const t=Q.topics[Q.i%Q.topics.length];
+ const lvl=Math.max(1,Math.min(3,Math.round(Q.a[t])));
+ const q=makeQ(t,lvl,Q.used);
+ if(!q){Q.len=Q.i;return finish()}
+ if(q.id)Q.used.add(q.id);Q.cur=q;Q.ans=false;renderQ()}
+function renderQ(){setNav(Q.mode==="place"?"place":"home");const q=Q.cur;
+ app.innerHTML=`<div class="top"><button class="back" id="ex">✕ خروج</button><span class="chip">${Q.i+1} / ${Q.len}</span></div>
+ <div class="bar"><i style="width:${Q.i/Q.len*100}%"></i></div>
+ <div class="card"><div class="tag">${TOPICS[q.t].n} · <span class="lv l${q.lvl}">${["سهل","متوسط","صعب"][q.lvl-1]}</span></div>
+ <div class="q">${q.q}</div>
+ ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}
+ <div id="fb"></div></div>`;
+ $("#ex").onclick=()=>{if(confirm("تخرج من الاختبار؟ النتيجة لن تُحفظ."))go("home")};
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i))}
+function answer(i){if(Q.ans)return;Q.ans=true;const q=Q.cur,ok=i===q.c;
+ document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add("ok");else if(k===i)b.classList.add("no")});
+ const t=q.t;Q.a[t]=Math.max(1,Math.min(3,Q.a[t]+(ok?.4:-.5)));
+ if(ok)Q.score++;
+ (Q.byT[t]=Q.byT[t]||{n:0,c:0}).n++;if(ok)Q.byT[t].c++;
+ Q.log.push({t,ok,lvl:q.lvl});
+ if(!ok){S.wrong.unshift({t,q:q.q,ans:q.o[q.c],e:q.e,d:today()});S.wrong=S.wrong.slice(0,30);save()}
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"✔ صح! "+pick(["أحسنت","ممتاز","شاطر","كمّل"]):"✘ غلط، الصح: "+q.o[q.c]}</b><div>${q.e}</div></div><button class="btn" id="nx">${Q.i+1>=Q.len?"شوف النتيجة":"السؤال التالي"}</button>`;
+ $("#nx").onclick=()=>{Q.i++;nextQ()};
+ $("#nx").scrollIntoView({block:"nearest"})}
+function finish(){setNav(Q.mode==="place"?"place":"home");
+ const n=Q.log.length,sc=Q.score,pct=n?Math.round(sc/n*100):0;
+ Q.topics.forEach(t=>{const r=Q.byT[t];if(!r)return;const old=S.topics[t];
+  const est=Q.a[t];const a=old&&old.n?0.5*old.a+0.5*est:est;const acc=old&&old.n?(old.acc*0.5+(r.c/r.n)*0.5):r.c/r.n;
+  S.topics[t]={a:Math.max(1,Math.min(3,a)),acc,n:(old?old.n:0)+r.n}});
+ S.hist.unshift({d:today(),m:Q.mode,s:sc,n,p:pct});S.hist=S.hist.slice(0,30);save();
+ const stars=pct>=90?3:pct>=65?2:pct>=40?1:0;
+ const rows=Q.topics.filter(t=>Q.byT[t]).map(t=>`<div class="card trow" data-t="${t}"><span class="ic">${TOPICS[t].ic}</span><div class="m"><b>${TOPICS[t].n}</b><div class="tag">${Q.byT[t].c} من ${Q.byT[t].n} صح · مستواك الآن: <b>${lvName(S.topics[t].a)}</b></div></div><span>◀</span></div>`).join("");
+ const weak=Q.topics.filter(t=>Q.byT[t]&&Q.byT[t].c/Q.byT[t].n<.6);
+ app.innerHTML=`<div class="card mid"><div class="big">${stars>=2?"🏆":stars?"👏":"💪"}</div><h2>${sc} من ${n} (${pct}%)</h2><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+ <p>${pct>=90?"ممتاز! أنت جاهز لمستوى أصعب.":pct>=65?"كويس جدًا، شوية تدريب كمان.":pct>=40?"بداية جيدة، راجع الشرح وجرب تاني.":"مفيش مشكلة، ابدأ بالشرح المبسّط وبعدين اختبر نفسك."}</p></div>
+ ${rows}
+ ${weak.length?`<div class="card"><b>محتاج مراجعة:</b> ${weak.map(t=>TOPICS[t].n).join("، ")}<div class="tag">افتح الدرس بالمستوى المبسّط ثم أعد الاختبار.</div></div>`:""}
+ <div class="row"><button class="btn" id="ag">اختبار جديد</button><button class="btn sec" id="hm">الرئيسية</button></div>`;
+ document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>go("topic",e.dataset.t));
+ $("#ag").onclick=()=>startQuiz(Q.topics,Q.mode,Q.len);$("#hm").onclick=()=>go("home");
+ Q.done=true}
+function placement(){setNav("place");
+ app.innerHTML=`<div class="card hero"><h2>🎯 تحديد المستوى</h2><p>10 أسئلة من كل المواد. نبدأ بمستوى مرحلتك، وكل إجابة صح تصعّب السؤال التالي، وكل غلط يسهّله. في النهاية تعرف مستواك في كل درس.</p></div>
+ <button class="btn" id="st">ابدأ الاختبار</button>`;
+ $("#st").onclick=()=>{const all=[];SUBJECTS.forEach(s=>s.topics.forEach(t=>all.push(t)));
+  startQuiz(shuffle(all).slice(0,10),"place",10)}}
+function progress(){setNav("prog");
+ const tot=S.hist.reduce((a,h)=>a+h.n,0),ok=S.hist.reduce((a,h)=>a+h.s,0);
+ app.innerHTML=`<div class="top"><span class="logo">📈 تقدمي</span><span class="chip">🔥 ${S.streak||0} يوم</span></div>
+ <div class="card"><b>${esc(S.name)||"أنت"}</b> · ${["","ابتدائي","إعدادي","ثانوي"][S.grade]}<div class="tag">${tot?`أجبت ${tot} سؤالًا، ${ok} منها صح (${Math.round(ok/tot*100)}%)`:"لسه ما بدأتش أي اختبار"}</div></div>
+ ${SUBJECTS.map(s=>`<div class="card"><b>${s.ic} ${s.name}</b>${s.topics.map(t=>`<div style="margin-top:8px">${TOPICS[t].n} <span class="tag">${S.topics[t]&&S.topics[t].n?lvName(S.topics[t].a):"لم يُختبر"}</span><div class="bar"><i style="width:${masteryPct(t)}%"></i></div></div>`).join("")}</div>`).join("")}
+ <h3>أخطائي الأخيرة</h3>
+ ${S.wrong.length?S.wrong.slice(0,8).map(w=>`<div class="card"><div class="tag">${TOPICS[w.t].n}</div><div>${w.q}</div><div class="fb ok" style="margin-top:6px"><b>الصح:</b> ${w.ans}<div>${w.e}</div></div></div>`).join(""):`<p class="mut">لا أخطاء حتى الآن.</p>`}
+ <button class="btn sec" id="rs">تغيير الاسم أو المرحلة</button><button class="btn sec" id="rz">مسح التقدم</button>`;
+ $("#rs").onclick=onboard;
+ $("#rz").onclick=()=>{if(confirm("تمسح كل التقدم؟")){const n=S.name,g=S.grade;localStorage.removeItem(KEY);load();S.name=n;S.grade=g;save();progress()}}}
+load();
+if(!S.grade)onboard();else home();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
